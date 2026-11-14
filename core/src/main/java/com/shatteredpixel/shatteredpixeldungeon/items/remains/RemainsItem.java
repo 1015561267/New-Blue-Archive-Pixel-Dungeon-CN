@@ -28,6 +28,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.ArisRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.HoshinoRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.IzunaRemain;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.MariRemain;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.MikaRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.MiyakoRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.MiyuRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.NoaRemain;
@@ -120,6 +122,10 @@ public abstract class RemainsItem extends Item {
 				return new YuzuRemain();
 			case IZUNA:
 				return new IzunaRemain();
+			case MIKA:
+				return new MikaRemain();
+			case MARI:
+				return new MariRemain();
 		}
 	}
 

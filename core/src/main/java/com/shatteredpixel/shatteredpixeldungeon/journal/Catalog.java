@@ -110,6 +110,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.quest.VaultBeacon;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.ArisRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.HoshinoRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.IzunaRemain;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.MariRemain;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.MikaRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.MiyakoRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.MiyuRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.NoaRemain;
@@ -302,7 +304,7 @@ public enum Catalog {
 				CorpseDust.class, Embers.class, CeremonialCandle.class, DarkGold.class, EscapeCrystal.class, VaultBeacon.class, DwarfToken.class, ImpStatue.class,
 				GooBlob.class, TengusMask.class, MetalShard.class, KingsCrown.class,
 				LiquidMetal.class, ArcaneResin.class, GunSmithingTool.class ,
-				ArisRemain.class, NonomiRemain.class, MiyakoRemain.class, HoshinoRemain.class, ShirokoRemain.class, NoaRemain.class, MiyuRemain.class, YuzuRemain.class, IzunaRemain.class);
+				ArisRemain.class, NonomiRemain.class, MiyakoRemain.class, HoshinoRemain.class, ShirokoRemain.class, NoaRemain.class, MiyuRemain.class, YuzuRemain.class, IzunaRemain.class, MikaRemain.class,MariRemain.class);
 	}
 
 	//old badges for pre-2.5

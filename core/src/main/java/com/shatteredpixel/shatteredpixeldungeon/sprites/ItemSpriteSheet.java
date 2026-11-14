@@ -1353,6 +1353,8 @@ public class ItemSpriteSheet {
 		public static final int MIYU_REMAIN     = NBA_REMAINS +6;
 		public static final int YUZU_REMAIN     = NBA_REMAINS +7;
 		public static final int IZUNA_REMAIN    = NBA_REMAINS +8;
+		public static final int MIKA_REMAIN    = NBA_REMAINS +9;
+		public static final int MARI_REMAIN    = NBA_REMAINS +10;
 
 		static {
 			assignItemRect( ARIS_REMAIN,     15, 12 );
@@ -1364,6 +1366,8 @@ public class ItemSpriteSheet {
 			assignItemRect( MIYU_REMAIN,     11, 11 );
 			assignItemRect( YUZU_REMAIN,   15, 14 );
 			assignItemRect( IZUNA_REMAIN,   15, 15 );
+			assignItemRect( MIKA_REMAIN,   12, 13 );
+			assignItemRect( MARI_REMAIN,   14, 16 );
 		}
 	}
 

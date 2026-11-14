@@ -61,7 +61,7 @@ public class IzunaRemain extends NbaRemainsItem {
 
 	@Override
 	protected void doEffect(Hero hero) {
-		//this one is viewed as grenade,so no use of this
+		//no use of this
 	}
 
 	@Override

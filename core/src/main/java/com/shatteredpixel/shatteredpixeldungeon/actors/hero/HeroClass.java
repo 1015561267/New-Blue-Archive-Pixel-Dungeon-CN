@@ -218,13 +218,13 @@ public enum HeroClass {
 
 			//new ArisRemain().collect();
 			//new NonomiRemain().collect();
-			new MiyakoRemain().collect();
+			//new MiyakoRemain().collect();
 			//new HoshinoRemain().collect();
 			//new ShirokoRemain().collect();
 			//new NoaRemain().collect();
 			//new MiyuRemain().collect();
 			//new YuzuRemain().collect();
-			new IzunaRemain().collect();
+			//new IzunaRemain().collect();
 		}
 
 		new ScrollOfIdentify().identify();
