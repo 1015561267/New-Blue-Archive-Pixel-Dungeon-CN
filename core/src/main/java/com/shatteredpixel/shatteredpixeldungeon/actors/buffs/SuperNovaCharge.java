@@ -62,16 +62,17 @@ public class SuperNovaCharge extends CounterBuff implements ActionIndicator.Acti
             int point = Dungeon.hero.pointsInTalent(Talent.ARIS_EX2_1);
             switch (point) {
                 case 1: default:
-                    cnt = Random.IntRange(-1, 2);
+                    cnt = Random.IntRange(0, 2);
                     break;
                 case 2:
-                    cnt = Random.IntRange(0, 2);
+                    cnt = Random.IntRange(0, 3);
                     break;
                 case 3:
                     cnt = Random.IntRange(1, 3);
                     break;
             }
         }
+
         countUp(cnt);
 
         Badges.validateMaximumPower( (int) this.count() );
@@ -100,8 +101,13 @@ public class SuperNovaCharge extends CounterBuff implements ActionIndicator.Acti
             hero.yellW("no_cooldown");
         } else {
             float duration = hero.buff(SuperNova.SuperNovaCooldown.class).duration();
-            countDown((int)duration);
-            hero.buff(SuperNova.SuperNovaCooldown.class).detach();
+            if (count() >= duration) {
+                hero.buff(SuperNova.SuperNovaCooldown.class).detach();
+                countDown((int)duration);
+            } else {
+                hero.buff(SuperNova.SuperNovaCooldown.class).hit((int)count());
+                detach();
+            }
         }
     }
 
