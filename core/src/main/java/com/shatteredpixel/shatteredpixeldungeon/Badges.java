@@ -44,6 +44,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Explosive;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Bestiary;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Document;
+import com.shatteredpixel.shatteredpixeldungeon.journal.Gallery;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -115,6 +116,7 @@ public class Badges {
 		RESEARCHER_1(22, BadgeType.JOURNAL),
 		GAMES_PLAYED_1(23, BadgeType.GLOBAL),
 		HIGH_SCORE_1(24),
+		DRESSING_EXPERT_1(25),
 
 		//silver
 		NO_MONSTERS_SLAIN(32),
@@ -162,6 +164,7 @@ public class Badges {
 		RESEARCHER_2(55, BadgeType.JOURNAL),
 		GAMES_PLAYED_2(56, BadgeType.GLOBAL),
 		HIGH_SCORE_2(57),
+		DRESSING_EXPERT_2(58),
 
 		//gold
 		ENEMY_HAZARDS(64),
@@ -200,6 +203,7 @@ public class Badges {
 		NINJA_WAR(89),
 		CLEANED_OUT(90),
 		SWARM_TACTICS(91),
+		DRESSING_EXPERT_3(92),
 
 		//platinum
 		MANY_BUFFS(96),
@@ -280,18 +284,22 @@ public class Badges {
 		METICULOUS_PLANNING(115),
 		SIMULATION_GAME_MASTER(116),
 		TRACE_OF_DREAM(117),
+		DEVOUTLY_PENANCE(118),
+		LADY_OF_STRENGTH(119),
+		DRESSING_EXPERT_4(120),
 
 
 		//diamond
-		PACIFIST_ASCENT(120),
-		TAKING_THE_MICK(121), //This might be the most obscure game reference I've made
-		BOSS_CHALLENGE_5(122),
-		RESEARCHER_5(123, BadgeType.JOURNAL),
-		GAMES_PLAYED_5(124, BadgeType.GLOBAL),
-		HIGH_SCORE_5(125),
-		CHAMPION_2(126),
-		CHAMPION_3(127),
-		ACCOMPLISH_THE_IMPOSSIBLE(128);
+		PACIFIST_ASCENT(128),
+		TAKING_THE_MICK(129), //This might be the most obscure game reference I've made
+		BOSS_CHALLENGE_5(130),
+		RESEARCHER_5(131, BadgeType.JOURNAL),
+		GAMES_PLAYED_5(132, BadgeType.GLOBAL),
+		HIGH_SCORE_5(133),
+		CHAMPION_2(134),
+		CHAMPION_3(135),
+		ACCOMPLISH_THE_IMPOSSIBLE(136),
+		DRESSING_EXPERT_5(137),;
 		//UNLOCK_ARIS				(120+24),
 
 		public boolean meta;
@@ -557,6 +565,16 @@ public class Badges {
 		}
 
 		displayBadge(badge);
+	}
+
+	public static void validateLadyOfStength(){
+		if(Dungeon.hero.heroClass == HeroClass.MIKA){
+			if(Dungeon.hero.STR()>=24)	{
+				Badge badge = Badge.LADY_OF_STRENGTH;
+				local.add(badge);
+				displayBadge(badge);
+			}
+		}
 	}
 
 	public static void validateFoodEaten() {
@@ -1401,6 +1419,13 @@ public class Badges {
 			}
 		}
 
+		if(Dungeon.hero.heroClass == HeroClass.MARI){
+			if (Statistics.ankhsUsed==0){
+				local.add( Badge.DEVOUTLY_PENANCE );
+				displayBadge( Badge.DEVOUTLY_PENANCE );
+			}
+		}
+
 		if (Challenges.activeChallenges() == Challenges.MASKS.length) {
 			local.add( Badge.ACCOMPLISH_THE_IMPOSSIBLE );
 			displayBadge( Badge.ACCOMPLISH_THE_IMPOSSIBLE );
@@ -1424,7 +1449,36 @@ public class Badges {
 		local.add(badge);
 		displayBadge( badge );
 	}
-	
+
+	public static void validateDressingExpert(){
+		int seen = 0;
+		for (Gallery gallery : Gallery.values()) {
+			seen += gallery.totalSeen();
+		}
+
+		Badge badge = null;
+		if (seen >= 20) {
+			badge = Badge.DRESSING_EXPERT_1;
+		}
+		if (seen >= 40) {
+			badge = Badge.DRESSING_EXPERT_2;
+		}
+		if (seen >= 60) {
+			badge = Badge.DRESSING_EXPERT_3;
+		}
+		if (seen >= 80) {
+			badge = Badge.DRESSING_EXPERT_4;
+		}
+		if (seen >= 108) {
+			badge = Badge.DRESSING_EXPERT_5;
+		}
+
+		if (badge!=null && !local.contains( badge )){
+			local.add(badge);
+			displayBadge(badge);
+		}
+	}
+
 	private static void displayBadge( Badge badge ) {
 
 		if (badge == null || (badge.type != BadgeType.JOURNAL && !Dungeon.customSeedText.isEmpty())) {
@@ -1503,7 +1557,8 @@ public class Badges {
 			{Badge.RESEARCHER_1, Badge.RESEARCHER_2, Badge.RESEARCHER_3, Badge.RESEARCHER_4, Badge.RESEARCHER_5},
 			{Badge.HIGH_SCORE_1, Badge.HIGH_SCORE_2, Badge.HIGH_SCORE_3, Badge.HIGH_SCORE_4, Badge.HIGH_SCORE_5},
 			{Badge.GAMES_PLAYED_1, Badge.GAMES_PLAYED_2, Badge.GAMES_PLAYED_3, Badge.GAMES_PLAYED_4, Badge.GAMES_PLAYED_5},
-			{Badge.CHAMPION_1, Badge.CHAMPION_2, Badge.CHAMPION_3}
+			{Badge.CHAMPION_1, Badge.CHAMPION_2, Badge.CHAMPION_3},
+			{Badge.DRESSING_EXPERT_1, Badge.DRESSING_EXPERT_2, Badge.DRESSING_EXPERT_3,Badge.DRESSING_EXPERT_4,Badge.DRESSING_EXPERT_5}
 	};
 
 	//don't show the later badge if the earlier one isn't unlocked
@@ -1564,7 +1619,7 @@ public class Badges {
 		}
 	}
 
-	public static List<Badge> filterBadgesWithoutPrerequisites(List<Badges.Badge> badges ) {
+	public static List<Badge> filterBadgesWithoutPrerequisites(List<Badge> badges ) {
 
 		for (Badge[] prereqReplace : prerequisiteBadges){
 			leaveWorst( badges, prereqReplace );
@@ -1590,7 +1645,7 @@ public class Badges {
 		}
 	}
 
-	public static Collection<Badge> addReplacedBadges(Collection<Badges.Badge> badges ) {
+	public static Collection<Badge> addReplacedBadges(Collection<Badge> badges ) {
 
 		for (Badge[] tierReplace : tierBadgeReplacements){
 			addLower( badges, tierReplace );

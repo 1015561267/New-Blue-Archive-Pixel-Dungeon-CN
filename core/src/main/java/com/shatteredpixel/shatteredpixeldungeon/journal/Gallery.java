@@ -55,6 +55,7 @@ public enum Gallery {
             }
         }
         Badges.validateCatalogBadges();
+        Badges.validateDressingExpert();
     }
 
     private void addArmors(Class<?>... classes ){

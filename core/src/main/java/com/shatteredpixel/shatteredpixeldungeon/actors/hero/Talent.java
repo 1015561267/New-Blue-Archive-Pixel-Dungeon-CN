@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
@@ -1449,6 +1450,10 @@ public enum Talent {
 		if (talent == MIYU_T3_2) {
 			Buff.affect(hero, NoticeTracker.class);
 			Item.updateQuickslot();
+		}
+
+		if (talent == MIKA_T3_1){
+			Badges.validateLadyOfStength();
 		}
 	}
 

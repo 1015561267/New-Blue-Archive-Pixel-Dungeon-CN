@@ -50,6 +50,7 @@ public class PotionOfStrength extends Potion {
 		
 		Badges.validateStrengthAttained();
 //		Badges.validateDuelistUnlock();
+		Badges.validateLadyOfStength();
 	}
 
 	@Override
