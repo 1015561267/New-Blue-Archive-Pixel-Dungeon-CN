@@ -4,6 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
@@ -11,13 +12,16 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.miyu.AntiM
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.shiroko.PenetrationShot;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.gun.Gun;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
@@ -48,6 +52,7 @@ public class SR_SP extends SR {
 
     @Override
     public void reload() {
+        Dungeon.hero.spend(-timeToEquip(Dungeon.hero)); //재장전으로 해제 시 턴을 소모하지 않음
         doUnequip(Dungeon.hero, false, false);
         Dungeon.hero.belongings.weapon = originalGun;
     }
@@ -63,6 +68,13 @@ public class SR_SP extends SR {
 
     @Override
     public void doDrop(Hero hero) {
+        if (cursed
+                && hero.buff(MagicImmune.class) == null
+                && (!hero.belongings.lostInventory() || keptThroughLostInventory())) {
+            GLog.w(Messages.get(EquipableItem.class, "unequip_cursed"));
+            return;
+        }
+        hero.spendAndNext( timeToEquip( hero ) );
         changeWeapon(hero, true);
         Dungeon.level.drop(originalGun, hero.pos).sprite.drop();
     }
@@ -70,6 +82,20 @@ public class SR_SP extends SR {
     @Override
     public boolean doUnequip(Hero hero, boolean collect, boolean single) {
         changeWeapon(hero, true);
+        if (cursed
+                && hero.buff(MagicImmune.class) == null
+                && (!hero.belongings.lostInventory() || keptThroughLostInventory())) {
+            GLog.w(Messages.get(EquipableItem.class, "unequip_cursed"));
+            Dungeon.hero.belongings.weapon = originalGun;
+            return false;
+        }
+
+        if (single) {
+            hero.spendAndNext( timeToEquip( hero ) );
+        } else {
+            hero.spend( timeToEquip( hero ) );
+        }
+
         if (collect) {
             if (!originalGun.collect(hero.belongings.backpack)) {
                 Dungeon.level.drop(originalGun, hero.pos).sprite.drop();
@@ -169,21 +195,10 @@ public class SR_SP extends SR {
             for (int c : path.path) {
                 if (c == path.collisionPos) break;
                 if (Dungeon.level.solid[c]) {
-                    if (Dungeon.level.heroFOV[ c ]){
-                        CellEmitter.get( c - Dungeon.level.width() ).start(Speck.factory(Speck.ROCK), 0.07f, 10);
-                    }
-                    Level.set(c, Terrain.EMPTY);
-                    for (int i : PathFinder.NEIGHBOURS9) {
-                        Dungeon.level.discoverable[c+i] = true;
-                    }
-
-                    GameScene.updateMap(c);
-
-                    wallPenetration = true;
+                    wallPenetration = Dungeon.level.breakWall(c);
                 }
             }
             if (wallPenetration) {
-                Dungeon.observe();
                 Sample.INSTANCE.play(Assets.Sounds.ROCKS);
             }
             super.onThrow(cell);

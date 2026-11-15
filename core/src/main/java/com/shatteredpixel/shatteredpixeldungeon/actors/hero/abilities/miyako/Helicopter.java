@@ -62,12 +62,11 @@ public class Helicopter extends ArmorAbility {
 
                     hero.next();
                     Dungeon.observe();
-                    return;
                 } else {
                     GLog.w(Messages.get(this, "already_char"));
                     hero.next();
-                    return;
                 }
+                return;
             }
 
             Ballistica route = new Ballistica(hero.pos, target, Ballistica.STOP_TARGET);
@@ -89,7 +88,7 @@ public class Helicopter extends ArmorAbility {
             hero.sprite.operate(hero.pos, new Callback() {
                 @Override
                 public void call() {
-                    if (hero.hasTalent(Talent.MIYAKO_ARMOR2_2) && Random.Float() < 0.25f*hero.pointsInTalent(Talent.MIYAKO_ARMOR2_2)) {
+                    if (Random.Float() < 0.25f*hero.pointsInTalent(Talent.MIYAKO_ARMOR2_2) && hero.belongings.weapon() instanceof Gun) {
                         //System.out.println("---Jump---");
                         //System.out.println("startCell: "+startCell);
                         //System.out.println("dest: "+dest);

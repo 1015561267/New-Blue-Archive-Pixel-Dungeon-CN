@@ -482,7 +482,7 @@ public class Gun extends MeleeWeapon {
         }
 
         if (round == 0 && hero.hasTalent(Talent.NOA_T2_4)) {
-            Buff.affect(hero, GreaterHaste.class).set(hero.pointsInTalent(Talent.NOA_T2_4));
+            Buff.affect(hero, GreaterHaste.class).set((int)reloadTime() + hero.pointsInTalent(Talent.NOA_T2_4));
         }
 
         if (hero.hasTalent(Talent.NOA_EX1_1) && hero.belongings.secondWep() instanceof Gun) {
@@ -950,7 +950,7 @@ public class Gun extends MeleeWeapon {
             level += hero.pointsInTalent(Talent.MIYU_T3_2);
         }
         if (hero != null && hero.buff(AvantGardeKunBuff.GunUpgradeBuff.class) != null) {
-            level = Math.min(level+1+hero.pointsInTalent(Talent.YUZU_EX1_2), 3+hero.pointsInTalent(Talent.YUZU_EX1_2));
+            level = Math.max(Math.min(level+1+hero.pointsInTalent(Talent.YUZU_EX1_2), 3+hero.pointsInTalent(Talent.YUZU_EX1_2)), level);
         }
 
         return level;
