@@ -1001,7 +1001,7 @@ public class HeroSelectScene extends PixelScene {
 							HeroClass randomCls;
 							do {
 								randomCls = Random.oneOf(HeroClass.values());
-							} while (!randomCls.isUnlocked());
+							} while (!randomCls.isUnlocked()||randomCls==HeroClass.WARRIOR||randomCls==HeroClass.MAGE||randomCls==HeroClass.ROGUE||randomCls==HeroClass.HUNTRESS||randomCls==HeroClass.DUELIST||randomCls==HeroClass.CLERIC);
 							setSelectedHero(randomCls);
 							GamesInProgress.randomizedClass = true;
 						} else {

@@ -75,6 +75,7 @@ public class RingOfMight extends Ring {
 	private void updateTargetHT(){
 		if (buff != null && buff.target instanceof Hero){
 			((Hero) buff.target).updateHT( false );
+			Badges.validateLadyOfStength();
 		}
 	}
 	
