@@ -1298,7 +1298,8 @@ public class Gun extends MeleeWeapon {
                     }
                 }
             }
-            if (isSnipeShot()) {
+            if(snipeShot){
+            //if (isSnipeShot()) {
                 switch ((Dungeon.level.distance(owner.pos, enemy.pos)-1) / 3 + 1) {
                     case 1:
                         damage = Math.round(damage * 1.1f);
