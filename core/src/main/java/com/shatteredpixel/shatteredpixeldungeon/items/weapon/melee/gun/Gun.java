@@ -92,16 +92,20 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.gun.SR.SR_T2;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.gun.SR.SR_T3;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.gun.SR.SR_T4;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.gun.SR.SR_T5;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.special.FlashShield;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite;
+import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
@@ -440,7 +444,7 @@ public class Gun extends MeleeWeapon {
     }
 
     public void reload() {
-        
+
         if (hero.heroClass == HeroClass.MARI) {
             CrossNecklace necklace = hero.belongings.getItem(CrossNecklace.class);
             if (necklace == null || (!necklace.isEquipped(hero) && !hero.hasTalent(Talent.MARI_T3_2))) {
@@ -462,15 +466,15 @@ public class Gun extends MeleeWeapon {
         }
 
         afterReload();
-
-        hero.busy();
-        hero.sprite.operate(hero.pos);
-        Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
-        hero.spendAndNext(reloadTime());
-        GLog.i(Messages.get(this, "reload"));
     }
 
     public void beforeReload() { //재장전 시 작동하는 메서드. 장탄수가 바뀌기 전에 작동한다.
+        hero.busy();
+        hero.spendAndNext(reloadTime());
+        hero.sprite.operate(hero.pos);
+        Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
+        GLog.i(Messages.get(this, "reload"));
+
         if (round == 0 && hero.hasTalent(Talent.HOSHINO_T1_4)) {
             Buff.affect(hero, Barrier.class).setShield(1+2*hero.pointsInTalent(Talent.HOSHINO_T1_4));
         }
@@ -524,12 +528,23 @@ public class Gun extends MeleeWeapon {
         updateQuickslot();
     }
 
+    public void manualOverLoad(int amount, int maxOverRound) { //최대 초과 수치를 정한 과장전 메서드
+        round += amount;
+        if (round > maxRound()+maxOverRound) {
+            round = maxRound()+maxOverRound;
+        }
+    }
+
     public boolean isReloaded() {
         return round >= maxRound();
     }
 
     public int shotPerShoot() { //발사 당 탄환의 수
         return shotPerShoot + inscribeMod.shotBonus();
+    }
+
+    public float shootingSpeed() {
+        return this.shootingSpeed;
     }
 
     public int maxRound() { //최대 장탄수
@@ -585,8 +600,12 @@ public class Gun extends MeleeWeapon {
             amount -= 1;
         }
 
-        if (hero != null && hero.belongings.secondWep() == this) {
+        if (hero != null && hero.subClass == HeroSubClass.DOUBLE_BARREL && hero.belongings.secondWep() == this) {
             amount += 1;
+        }
+
+        if (hero != null && hero.hasTalent(Talent.KURUMI_T3_1) && round() > 0) {
+            amount -= hero.pointsInTalent(Talent.KURUMI_T3_1);
         }
 
         amount = Math.max(0, amount);
@@ -616,9 +635,10 @@ public class Gun extends MeleeWeapon {
     @Override
     public int STRReq(int lvl) {
         int req = STRReq(tier(), lvl);
-        if (masteryPotionBonus){
-            req -= 2;
-        }
+        if (masteryPotionBonus) req -= 2;
+        if (hero != null && hero.heroClass == HeroClass.KURUMI) req += 2;
+        if (hero != null) req += FlashShield.gunSTRFactor(hero);
+        if (hero != null && hero.hasTalent(Talent.KURUMI_T2_5) && FlashShield.gunSTRFactor(hero) == 0) req -= hero.pointsInTalent(Talent.KURUMI_T2_5);
         return req;
     }
 
@@ -881,6 +901,64 @@ public class Gun extends MeleeWeapon {
         return new Bullet();
     }
 
+    //needs to be overridden
+    public Bullet knockBurstBullet(){
+        return new BurstBullet();
+    }
+
+    public void shootWithoutBullet(int cell) { //탄환 투사체 없이 공격 판정만 발생시킴. 주로 광역 공격에 사용하므로 각각의 타격은 탄환을 소모하지 않음
+        shootWithoutBullet(cell, 1f, false, false, true, null);
+    }
+
+    public void shootWithoutBullet(int cell, float acc, boolean useRound, boolean ignoreWall, boolean hitEffect, HitProc proc) {
+        Bullet bullet = knockBullet();
+        bullet.setAccMulti(acc);
+        bullet.setIgnoreWall(ignoreWall);
+        bullet.setHitEffect(hitEffect);
+        bullet.setHitProc(proc);
+        bullet.shoot(cell, useRound);
+    }
+
+    public void shoot(int cell) { //지정한 위치에 탄환 투사체를 발사함.
+        shoot(cell, -1);
+    }
+
+    public void shoot(int cell, float forcedDelay) {
+        shoot(cell, forcedDelay, 1f, false, true, null);
+    }
+
+    public void shoot(int cell, float forcedDelay, float acc, boolean ignoreWall, boolean hitEffect, HitProc proc) {
+        if (round() <= 0) return;
+        Bullet bullet = knockBullet();
+        bullet.setDelay(forcedDelay); //만약 forcedDelay가 음수라면 총기의 원래 턴 소모량이 된다. 0 이상일 경우 지정한 턴만큼 소모한다.
+        bullet.setAccMulti(acc);
+        bullet.setIgnoreWall(ignoreWall);
+        bullet.setHitEffect(hitEffect);
+        bullet.setHitProc(proc);
+        bullet.cast(hero, cell);
+    }
+
+    public void burstShoot(int cell) {
+        burstShoot(cell, -1);
+    }
+
+    public void burstShoot(int cell, float forcedDelay) {
+        burstShoot(cell, forcedDelay, 1f, false, true, null);
+    }
+
+    public void burstShoot(int cell, float forcedDelay, float acc, boolean ignoreWall, boolean hitEffect, HitProc proc) {
+        //BurstBullet은 Tweener를 통한 여러 발 사격 구현 시 마지막 사격을 제외한 나머지 탄환에 사용되는 탄환으로,
+        //일반 탄환과 똑같지만 턴을 소모하고도 행동 종료(hero.next())를 하지 않도록 설계되어 있다.
+        if (round() <= 0) return;
+        Bullet bullet = knockBurstBullet();
+        bullet.setDelay(forcedDelay);
+        bullet.setAccMulti(acc);
+        bullet.setIgnoreWall(ignoreWall);
+        bullet.setHitEffect(hitEffect);
+        bullet.setHitProc(proc);
+        bullet.cast(hero, cell);
+    }
+
     public void affixKit(ConversionKit kit){
         this.kit = kit;
         if (kit.level() > 0){
@@ -934,7 +1012,7 @@ public class Gun extends MeleeWeapon {
     @Override
     public int buffedLvl() {
         int level = super.buffedLvl();
-        if (!evaluatingTwinUpgrades && hero != null && isEquipped(hero) && hero.hasTalent(Talent.NOA_EX1_2)){
+        if (!evaluatingTwinUpgrades && hero != null && isEquipped(hero) && (hero.hasTalent(Talent.NOA_EX1_2))){
             KindOfWeapon other = null;
             if (hero.belongings.weapon() != this) other = hero.belongings.weapon();
             if (hero.belongings.secondWep() != this) other = hero.belongings.secondWep();
@@ -946,17 +1024,59 @@ public class Gun extends MeleeWeapon {
 
                 //weaker weapon needs to be 2/1/0 tiers lower, based on talent level
                 if ((tier() + (3 - hero.pointsInTalent(Talent.NOA_EX1_2))) <= ((Gun) other).tier()
-                        && otherLevel > super.buffedLvl()) {
-                    return otherLevel;
+                        && otherLevel > level) {
+                    level = otherLevel;
                 }
 
             }
         }
+        if (!evaluatingTwinUpgrades && hero != null && isEquipped(hero) && (hero.hasTalent(Talent.KURUMI_EX1_2))){
+            KindOfWeapon other = null;
+            if (hero.belongings.weapon() != this) other = hero.belongings.weapon();
+            if (hero.belongings.secondWep() != this) other = hero.belongings.secondWep();
+
+            if (other instanceof Gun) {
+                evaluatingTwinUpgrades = true;
+                int otherLevel = other.buffedLvl();
+                evaluatingTwinUpgrades = false;
+
+                //weaker weapon needs to be 2/1/0 tiers lower, based on talent level
+                if ((tier() + (3 - hero.pointsInTalent(Talent.KURUMI_EX1_2))) <= ((Gun) other).tier()
+                        && otherLevel > level) {
+                    level = otherLevel;
+                }
+
+            }
+        }
+        if (!evaluatingTwinUpgrades && hero != null && isEquipped(hero)){
+            KindOfWeapon other = null;
+            if (hero.belongings.weapon() != this) other = hero.belongings.weapon();
+            if (hero.belongings.secondWep() != this) other = hero.belongings.secondWep();
+
+            if (other instanceof FlashShield) {
+                evaluatingTwinUpgrades = true;
+                int otherLevel = other.buffedLvl();
+                evaluatingTwinUpgrades = false;
+
+                if (tier() <= ((FlashShield) other).tier()
+                        && otherLevel > level) {
+                    level = otherLevel;
+                }
+
+            }
+        }
+
         if (hero != null && hero.buff(NoticeTracker.class) != null && !NoticeTracker.isNoticed() && this.isEquipped(hero)) {
             level += hero.pointsInTalent(Talent.MIYU_T3_2);
         }
         if (hero != null && hero.buff(AvantGardeKunBuff.GunUpgradeBuff.class) != null) {
             level = Math.max(Math.min(level+1+hero.pointsInTalent(Talent.YUZU_EX1_2), 3+hero.pointsInTalent(Talent.YUZU_EX1_2)), level);
+        }
+        if (hero != null && hero.buff(Talent.ScrollUpgrade.class) != null) {
+            level += hero.buff(Talent.ScrollUpgrade.class).level();
+        }
+        if (hero != null && hero.hasTalent(Talent.KURUMI_T3_2) && maxRound() > 1 && round() == 1) {
+            level += hero.pointsInTalent(Talent.KURUMI_T3_2);
         }
 
         return level;
@@ -966,6 +1086,9 @@ public class Gun extends MeleeWeapon {
 
         private boolean specialShot = false;
         private boolean snipeShot = false;
+        private float forcedDelay = -1;
+        private HitProc hitProc = null;
+        private boolean hitEffect = true;
 
         {
             image = ItemSpriteSheet.SINGLE_BULLET;
@@ -1004,8 +1127,20 @@ public class Gun extends MeleeWeapon {
             this.snipeShot = isSnipe;
         }
 
-        public boolean isSnipeShot() {
-            return this.snipeShot;
+        public void setDelay(float turns) {
+            this.forcedDelay = turns;
+        }
+
+        public float delay() {
+            return this.forcedDelay;
+        }
+
+        public void setHitProc(HitProc proc) {
+            this.hitProc = proc;
+        }
+
+        public void setHitEffect(boolean hitEffect) {
+            this.hitEffect = hitEffect;
         }
 
         @Override
@@ -1077,6 +1212,10 @@ public class Gun extends MeleeWeapon {
                 }
             }
 
+            if (hitProc != null) {
+                damage = hitProc.proc(attacker, defender, damage);
+            }
+
             return Gun.this.proc(attacker, defender, damage);
         }
 
@@ -1123,7 +1262,7 @@ public class Gun extends MeleeWeapon {
                             bulletMax()));
                 }
             }
-            if (isSnipeShot()) {
+            if (snipeShot) {
                 Char enemy = hero.attackTarget();
                 switch ((Dungeon.level.distance(owner.pos, enemy.pos)-1) / 3 + 1) {
                     case 1:
@@ -1189,7 +1328,7 @@ public class Gun extends MeleeWeapon {
                 return 0;
             }
 
-            if (specialShot) return 0;
+            if (delay() >= 0) return forcedDelay;
 
             float speed = Gun.this.delayFactor(user) * shootingSpeed;
 
@@ -1203,7 +1342,7 @@ public class Gun extends MeleeWeapon {
 
         @Override
         public float accuracyFactor(Char owner, Char target) {
-            if (isSnipeShot()) return Char.INFINITE_ACCURACY;
+            if (snipeShot) return Char.INFINITE_ACCURACY;
 
             float ACC = super.accuracyFactor(owner, target);
             ACC *= shootingAccuracy * accMulti;
@@ -1212,6 +1351,9 @@ public class Gun extends MeleeWeapon {
             }
             if (owner instanceof Hero && owner.buff(Bipod.BipodBuff.class) != null) {
                 ACC *= Bipod.BipodBuff.bulletAccMultiplier();
+            }
+            if (owner instanceof Hero) {
+                ACC *= FlashShield.bulletAccuracyFactor((Hero)owner);
             }
             ACC = Gun.this.barrelMod.bulletAccuracyFactor(ACC, Dungeon.level.adjacent(owner.pos, target.pos));
             return ACC;
@@ -1319,20 +1461,24 @@ public class Gun extends MeleeWeapon {
             for (int i = 0; i < shotPerShoot(); i++) { //데미지 입히는 것과 발사 시 주변에서 나는 연기를 shotPerShoot만큼 반복
                 if (enemy == null || enemy == curUser || !enemy.isAlive()) {
                     parent = null;
-                    CellEmitter.get(cell).burst(SmokeParticle.FACTORY, 2);
-                    CellEmitter.center(cell).burst(BlastParticle.FACTORY, 2);
+                    if (hitEffect) {
+                        CellEmitter.get(cell).burst(SmokeParticle.FACTORY, 2);
+                        CellEmitter.center(cell).burst(BlastParticle.FACTORY, 2);
+                    }
                 } else {
                     if (curUser.buff(HPBullet.HPBulletBuff.class) != null) {
                         if (!curUser.buff(HPBullet.HPBulletBuff.class).proc(enemy, damageRoll(curUser,enemy))) {
-                            if (!curUser.shoot( enemy, this )) {
+                            if (!curUser.shoot( enemy, this ) && hitEffect) {
                                 CellEmitter.get(cell).burst(SmokeParticle.FACTORY, 2);
                                 CellEmitter.center(cell).burst(BlastParticle.FACTORY, 2);
                             }
                         }
                     } else {
                         if (!curUser.shoot( enemy, this )) {
-                            CellEmitter.get(cell).burst(SmokeParticle.FACTORY, 2);
-                            CellEmitter.center(cell).burst(BlastParticle.FACTORY, 2);
+                            if (hitEffect) {
+                                CellEmitter.get(cell).burst(SmokeParticle.FACTORY, 2);
+                                CellEmitter.center(cell).burst(BlastParticle.FACTORY, 2);
+                            }
                             if (curUser.hasTalent(Talent.YUZU_T1_4) && Dungeon.level.adjacent(curUser.pos, enemy.pos) && hero.buff(Talent.SafetyTriggerCooldown.class) == null) {
                                 Buff.affect(hero, Barrier.class).setShield(2+3*curUser.pointsInTalent(Talent.YUZU_T1_4));
                                 Buff.affect(hero, Talent.SafetyTriggerCooldown.class, Talent.SafetyTriggerCooldown.DURATION);
@@ -1356,7 +1502,7 @@ public class Gun extends MeleeWeapon {
             for (int i : shootArea){
                 int c = cell + i;
                 if (c >= 0 && c < Dungeon.level.length()) {
-                    if (Dungeon.level.heroFOV[c]) {
+                    if (Dungeon.level.heroFOV[c] && hitEffect) {
                         CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
                         CellEmitter.center(cell).burst(BlastParticle.FACTORY, 4);
                     }
@@ -1429,6 +1575,50 @@ public class Gun extends MeleeWeapon {
         @Override
         public void cast(final Hero user, final int dst) {
             super.cast(user, dst);
+        }
+    }
+
+    public class BurstBullet extends Bullet {
+        @Override
+        public void cast(Hero user, int dst) {
+            final int cell = throwPos( user, dst );
+            user.sprite.zap( cell );
+            user.busy();
+
+            throwSound();
+
+            Char enemy = Actor.findChar( cell );
+            QuickSlotButton.target(enemy);
+
+            final float delay = castDelay(user, cell);
+
+            if (enemy != null) {
+                ((MissileSprite) user.sprite.parent.recycle(MissileSprite.class)).
+                        reset(user.sprite,
+                                enemy.sprite,
+                                this,
+                                new Callback() {
+                                    @Override
+                                    public void call() {
+                                        curUser = user;
+                                        user.spend(delay);
+                                        BurstBullet.this.onThrow(cell);
+                                    }
+                                });
+            } else {
+                ((MissileSprite) user.sprite.parent.recycle(MissileSprite.class)).
+                        reset(user.sprite,
+                                cell,
+                                this,
+                                new Callback() {
+                                    @Override
+                                    public void call() {
+                                        curUser = user;
+                                        user.spend(delay);
+                                        BurstBullet.this.onThrow(cell);
+                                    }
+                                });
+            }
         }
     }
 
@@ -1528,5 +1718,9 @@ public class Gun extends MeleeWeapon {
         public String info() {
             return "";
         }
+    }
+
+    public static abstract class HitProc {
+        public abstract int proc(Char attacker, Char defender, int damage);
     }
 }

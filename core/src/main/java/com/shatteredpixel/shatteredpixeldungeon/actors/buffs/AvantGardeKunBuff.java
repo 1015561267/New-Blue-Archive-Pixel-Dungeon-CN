@@ -183,7 +183,6 @@ public class AvantGardeKunBuff extends Buff implements ActionIndicator.Action {
         final int MAX_SHOT = 3;
         final int SIZE = availableGuns.size();
         final int finalMaxShot = Math.min(MAX_SHOT, SIZE);
-        hero.busy();
         while (shot < finalMaxShot) {
             shot++;
             Gun gun = Random.element(availableGuns);
@@ -195,12 +194,11 @@ public class AvantGardeKunBuff extends Buff implements ActionIndicator.Action {
 
                 @Override
                 protected void onComplete() {
-                    Gun.Bullet bullet = gun.knockBullet();
-                    bullet.setSpecialShot(true);
                     if (finalShot == finalMaxShot) {
-                        bullet.setSpecialShot(false);
+                        gun.shoot(cell);
+                    } else {
+                        gun.burstShoot(cell, 0);
                     }
-                    bullet.cast(hero, cell);
                     super.onComplete();
                 }
             });

@@ -53,9 +53,11 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Combo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Conversation;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.DoubleBarrelMark;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drowsy;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlashShieldBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Foresight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GreaterHaste;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GunStorm;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HeroDisguise;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HoldFast;
@@ -71,6 +73,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.NoticeTracker;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.PhysicalEmpower;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RabbitSquadBuff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Rage;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Recharging;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Regeneration;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Snipe;
@@ -87,6 +90,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.duelist.El
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.hoshino.ShieldParry;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.huntress.NaturesPower;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.izuna.Blink;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.kurumi.DefensivePosition;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.mari.MariTrinity;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.mika.PerfectDeception;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.shiroko.GPSRoute;
@@ -173,6 +177,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfTenacity;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfChallenge;
+import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfClairvoyance;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.ThirteenLeafClover;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLivingEarth;
@@ -498,6 +503,14 @@ public class Hero extends Char {
 			Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1, pitch);
 			return true;
 		}
+		if ( belongings.secondWep() != null && belongings.secondWep().defenseFactor(this) >= 4 ){
+			Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1, pitch);
+			return true;
+		}
+		if (buff(DefensivePosition.DamageImmunity.class) != null) {
+			Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1, pitch);
+			return true;
+		}
 		return super.blockSound(pitch);
 	}
 
@@ -684,6 +697,10 @@ public class Hero extends Char {
 	@Override
 	public int defenseSkill( Char enemy ) {
 
+		if (buff(DefensivePosition.DamageImmunity.class) != null) {
+			return 0;
+		}
+
 		if (buff(Combo.ParryTracker.class) != null){
 			if (canAttack(enemy) && !isCharmedBy(enemy)){
 				Buff.affect(this, Combo.RiposteTracker.class).enemy = enemy;
@@ -730,6 +747,10 @@ public class Hero extends Char {
 		
 		if (paralysed > 0) {
 			evasion /= 2;
+		}
+
+		if (hasTalent(Talent.KURUMI_EX2_3) && buff(FlashShieldBuff.class) != null) {
+			evasion *= (1-0.4f/(4f-pointsInTalent(Talent.KURUMI_EX2_3)));
 		}
 
 		if (belongings.armor() != null) {
@@ -811,6 +832,14 @@ public class Hero extends Char {
 			if (wepDr > 0) dr += wepDr;
 			BeyondTheLumination.defenseProc(this, belongings.weapon(), wepDr);
 		}
+		if (belongings.secondWep != null && !RingOfForce.fightingUnarmed(this))  {
+			int wepDr = Random.NormalIntRange( 0 , belongings.secondWep().defenseFactor( this ) );
+			if (STR() < ((Weapon)belongings.secondWep()).STRReq()){
+				wepDr -= 2*(((Weapon)belongings.secondWep()).STRReq() - STR());
+			}
+			if (wepDr > 0) dr += wepDr;
+			BeyondTheLumination.defenseProc(this, belongings.secondWep(), wepDr);
+		}
 
 		if (buff(HoldFast.class) != null){
 			dr += buff(HoldFast.class).armorBonus();
@@ -835,6 +864,10 @@ public class Hero extends Char {
 
 		if (buff(Protection.ProtectionBuff.class) != null){
 			dr += buff(Protection.ProtectionBuff.class).defenseBonus(this);
+		}
+
+		if (buff(Talent.DefensiveStance.class) != null) {
+			dr += Random.NormalIntRange(0, 1+pointsInTalent(Talent.KURUMI_T1_4));
 		}
 
 		return dr;
@@ -1715,6 +1748,9 @@ public class Hero extends Char {
 		if (hasTalent(Talent.PATIENT_STRIKE)){
 			Buff.affect(Dungeon.hero, Talent.PatientStrikeTracker.class).pos = Dungeon.hero.pos;
 		}
+		if (hasTalent(Talent.KURUMI_T1_3)){
+			Buff.affect(Dungeon.hero, Talent.PatientShotTracker.class).pos = Dungeon.hero.pos;
+		}
 		if (!fullRest) {
 			if (sprite != null) {
 				sprite.showStatus(CharSprite.DEFAULT, Messages.get(this, "wait"));
@@ -1829,6 +1865,11 @@ public class Hero extends Char {
 		if (damage > 0 && subClass == HeroSubClass.BERSERKER){
 			Berserk berserk = Buff.affect(this, Berserk.class);
 			berserk.damage(damage);
+		}
+
+		if (damage > 0 && subClass == HeroSubClass.SHIELD_DEPLOY) {
+			Rage rage = Buff.affect(this, Rage.class);
+			rage.damage(damage);
 		}
 		
 		if (belongings.armor() != null) {
@@ -1948,12 +1989,34 @@ public class Hero extends Char {
 
 			if (pointsInTalent(Talent.ARIS_T2_1) == 1)       damage /= 4f;
 			else if (pointsInTalent(Talent.ARIS_T2_1) == 2)  damage = 0;
+
+			if (pointsInTalent(Talent.KURUMI_T2_1) == 1)       damage /= 4f;
+			else if (pointsInTalent(Talent.KURUMI_T2_1) == 2)  damage = 0;
+		}
+
+		if (buff(DefensivePosition.DamageImmunity.class) != null) {
+			damage = 0;
+			if (src instanceof Char) {
+				buff(DefensivePosition.DamageImmunity.class).damage(this, (Char) src);
+			}
 		}
 
 		dmg = Math.round(damage);
 
 		//we ceil this one to avoid letting the player easily take 0 dmg from tenacity early
 		dmg = (int)Math.ceil(dmg * RingOfTenacity.damageMultiplier( this ));
+
+		if (buff(GunStorm.CoverFireBuff.class) != null) {
+			dmg = (int)Math.ceil(dmg * buff(GunStorm.CoverFireBuff.class).damageResistance());
+		}
+
+		if (hasTalent(Talent.KURUMI_EX2_3) && buff(FlashShieldBuff.class) != null) {
+			dmg = (int)Math.ceil(dmg * (1-0.4f/(4f-pointsInTalent(Talent.KURUMI_EX2_3))));
+		}
+
+		if (hasTalent(Talent.KURUMI_T2_3) && HP/(float)HT < 0.334f) {
+			dmg = (int)Math.ceil(dmg * (1-0.1f*(pointsInTalent(Talent.KURUMI_T2_3)+1)));
+		}
 
         if (hasTalent(Talent.NONOMI_T2_3)) {
             int enemyNo = 0;
@@ -3128,6 +3191,11 @@ public class Hero extends Char {
 		if (buff(Blink.PerfectAssassination.class) != null) {
 			buff(Blink.PerfectAssassination.class).detach();
 			Buff.affect(this, Talent.LethalMomentumTracker.class, 0f);
+		}
+		if (hasTalent(Talent.KURUMI_T2_4)) {
+			int distance = 2+2*pointsInTalent(Talent.KURUMI_T2_4);
+			Buff.affect(this, Talent.SightBuff.class, 1f).set(distance);
+			StoneOfClairvoyance.mapping(pos, distance);
 		}
 	}
 

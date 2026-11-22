@@ -42,7 +42,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Conversation;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CounterBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drowsy;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.EnhancedRings;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlashShieldBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GunStorm;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Healing;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
@@ -590,12 +592,12 @@ public enum Talent {
 	NOA_T3_1(9, 5, 3),
 	NOA_T3_2(10, 5, 3),
 
-	//Professional Riding T3
+	//Double Barrel T3
 	NOA_EX1_1(11, 5, 3),
 	NOA_EX1_2(12, 5, 3),
 	NOA_EX1_3(13, 5, 3),
 
-	//Bank Robber T3
+	//Conversation T3
 	NOA_EX2_1(14, 5, 3),
 	NOA_EX2_2(15, 5, 3),
 	NOA_EX2_3(16, 5, 3),
@@ -824,6 +826,48 @@ public enum Talent {
 	MARI_ARMOR3_1(23, 10, 4),
 	MARI_ARMOR3_2(24, 10, 4),
 	MARI_ARMOR3_3(25, 10, 4),
+
+	//Kurumi T1
+	KURUMI_T1_1(0, 11, 2),
+	KURUMI_T1_2(1, 11, 2),
+	KURUMI_T1_3(2, 11, 2),
+	KURUMI_T1_4(3, 11, 2),
+
+	//Kurumi T2
+	KURUMI_T2_1(4, 11, 2),
+	KURUMI_T2_2(5, 11, 2),
+	KURUMI_T2_3(6, 11, 2),
+	KURUMI_T2_4(7, 11, 2),
+	KURUMI_T2_5(8, 11, 2),
+
+	//Kurumi T3
+	KURUMI_T3_1(9, 11, 3),
+	KURUMI_T3_2(10, 11, 3),
+
+	//Gun Storm T3
+	KURUMI_EX1_1(11, 11, 3),
+	KURUMI_EX1_2(12, 11, 3),
+	KURUMI_EX1_3(13, 11, 3),
+
+	//Shield Deploy T3
+	KURUMI_EX2_1(14, 11, 3),
+	KURUMI_EX2_2(15, 11, 3),
+	KURUMI_EX2_3(16, 11, 3),
+
+	//Armor Ability 1 T4
+	KURUMI_ARMOR1_1(17, 11, 4),
+	KURUMI_ARMOR1_2(18, 11, 4),
+	KURUMI_ARMOR1_3(19, 11, 4),
+
+	//Armor Ability 2 T4
+	KURUMI_ARMOR2_1(20, 11, 4),
+	KURUMI_ARMOR2_2(21, 11, 4),
+	KURUMI_ARMOR2_3(22, 11, 4),
+
+	//Armor Ability 3 T4
+	KURUMI_ARMOR3_1(23, 11, 4),
+	KURUMI_ARMOR3_2(24, 11, 4),
+	KURUMI_ARMOR3_3(25, 11, 4),
 
 	//universal T4
 	HEROIC_ENERGY(26, 0, 4), //See icon() and title() for special logic for this one
@@ -1157,9 +1201,12 @@ public enum Talent {
 				case MARI:
 					y = 10;
 					break;
+				case KURUMI:
+					y = 11;
+					break;
 			}
 			if (Ratmogrify.useRatroicEnergy){
-				y = 11;
+				y = 12;
 			}
 			return x+TALENT_NUMBER*y;
 		} else {
@@ -1438,8 +1485,10 @@ public enum Talent {
 		}
 		if (talent == NONOMI_T3_1 || talent == NONOMI_EX1_1
 				|| talent == MIYAKO_T2_2
+				|| talent == NOA_EX1_2
 				|| talent == IZUNA_T1_1 || talent == IZUNA_EX2_3
-				|| talent == MIKA_T3_1) {
+				|| talent == MIKA_T3_1
+				|| talent == KURUMI_T2_5 || talent == KURUMI_EX1_2) {
 			Item.updateQuickslot();
 		}
 
@@ -1481,7 +1530,7 @@ public enum Talent {
 				hero.heal(healing);
 			}
 		}
-		if (hero.hasTalent(IRON_STOMACH) || hero.hasTalent(Talent.ARIS_T2_1)){
+		if (hero.hasTalent(IRON_STOMACH) || hero.hasTalent(Talent.ARIS_T2_1) || hero.hasTalent(Talent.KURUMI_T2_1)){
 			if (hero.cooldown() > 0) {
 				Buff.affect(hero, WarriorFoodImmunity.class, hero.cooldown());
 			}
@@ -1618,6 +1667,13 @@ public enum Talent {
 				ScrollOfRecharging.charge(hero);
 			}
 		}
+		if (hero.hasTalent(KURUMI_T1_1)){
+			//4/6 HP healed, when hero is below 33% health (with a little rounding up)
+			if (hero.HP/(float)hero.HT < 0.334f) {
+				int healing = 2 + 2 * hero.pointsInTalent(KURUMI_T1_1);
+				hero.heal(healing);
+			}
+		}
 	}
 
 	public static class WarriorFoodImmunity extends FlavourBuff{
@@ -1654,6 +1710,9 @@ public enum Talent {
 		// 3x/instant speed with Huntress talent (see MissileWeapon.proc)
 		if (item instanceof MissileWeapon){
 			factor *= 1f + 2.0f*hero.pointsInTalent(IZUNA_T1_2);
+		}
+		if (item instanceof Gun) {
+			factor *= 1f + 1.5f*hero.pointsInTalent(KURUMI_T1_2);
 		}
 		return factor;
 	}
@@ -1803,6 +1862,9 @@ public enum Talent {
 			((Gun) hero.belongings.weapon).quickReload();
 			Buff.affect(hero, LightBullet.LightMagazine.class).set(((Gun) hero.belongings.weapon), bulletsToLoad);
 		}
+		if (hero.hasTalent(Talent.KURUMI_T2_2)) {
+			Buff.affect(hero, ScrollUpgrade.class, ScrollUpgrade.DURATION*factor).set(hero.pointsInTalent(Talent.KURUMI_T2_2));
+		}
 	}
 
 	public static void onRunestoneUsed( Hero hero, int pos, Class<?extends Item> cls ){
@@ -1897,6 +1959,9 @@ public enum Talent {
 		if (hero.hasTalent(MIKA_T1_2) && (item instanceof Armor)) {
 			identify = true;
 		}
+		if (hero.pointsInTalent(KURUMI_T1_2) == 2 && (item instanceof Gun)) {
+			identify = true;
+		}
 
 		if (identify) {
 			if (ShardOfOblivion.passiveIDDisabled()) {
@@ -1910,6 +1975,10 @@ public enum Talent {
 			} else {
 				item.identify();
 			}
+		}
+
+		if (hero.subClass == HeroSubClass.GUN_STORM) {
+			Buff.affect(hero, GunStorm.class).checkWeapon(hero);
 		}
 	}
 
@@ -2117,6 +2186,18 @@ public enum Talent {
 			Buff.affect(hero, ShootingStar.class).hit();
 		}
 
+		if (hero.hasTalent(KURUMI_T1_3)){
+			if (hero.buff(PatientShotTracker.class) != null
+					&& hero.belongings.attackingWeapon() instanceof Gun.Bullet){
+				hero.buff(PatientShotTracker.class).detach();
+				dmg += Random.IntRange(hero.pointsInTalent(Talent.KURUMI_T1_3)-1, 1);
+			}
+		}
+
+		if (hero.hasTalent(KURUMI_T1_4)) {
+			Buff.affect(hero, DefensiveStance.class, hero.cooldown());
+		}
+
 		return dmg;
 	}
 
@@ -2150,6 +2231,10 @@ public enum Talent {
 				&& hero.HP < hero.HT*0.05f*hero.pointsInTalent(Talent.MIKA_T1_4)) {
 			Buff.affect(hero, Barrier.class).setShield(10);
 			Buff.affect(hero, PitifulGirlCooldown.class, PitifulGirlCooldown.DURATION);
+		}
+
+		if (hero.buff(FlashShieldBuff.FlashCooldown.class) != null) {
+			hero.buff(FlashShieldBuff.FlashCooldown.class).hit();
 		}
 
 		return damage;
@@ -2460,6 +2545,118 @@ public enum Talent {
 		}
 	}
 
+	public static class PatientShotTracker extends Buff {
+		public int pos;
+		{ type = Buff.buffType.POSITIVE; }
+		public int icon() { return BuffIndicator.TIME; }
+		public void tintIcon(Image icon) { icon.hardlight(0.5f, 0f, 1f); }
+		@Override
+		public boolean act() {
+			if (pos != target.pos) {
+				detach();
+			} else {
+				spend(TICK);
+			}
+			return true;
+		}
+		private static final String POS = "pos";
+		@Override
+		public void storeInBundle(Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put(POS, pos);
+		}
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			pos = bundle.getInt(POS);
+		}
+	};
+
+	public static class DefensiveStance extends FlavourBuff {}
+
+	public static class ScrollUpgrade extends FlavourBuff {
+		public static final float DURATION = 15f;
+		private int level;
+
+		@Override
+		public boolean attachTo(Char target) {
+			boolean result = super.attachTo(target);
+			Item.updateQuickslot();
+			return result;
+		}
+
+		@Override
+		public void detach() {
+			super.detach();
+			Item.updateQuickslot();
+		}
+
+		@Override
+		public int icon() {
+			return BuffIndicator.UPGRADE;
+		}
+
+		@Override
+		public void tintIcon(Image icon) {
+			icon.hardlight(0x00FFFF);
+		}
+
+		@Override
+		public float iconFadePercent() {
+			return Math.max(0, (DURATION-visualcooldown())/DURATION);
+		}
+
+		public void set(int lvl) {
+			this.level = lvl;
+		}
+
+		public int level() {
+			return this.level;
+		}
+
+		@Override
+		public String desc() {
+			return Messages.get(this, "desc", level, dispTurns());
+		}
+
+		private static final String LEVEL = "level";
+		@Override
+		public void storeInBundle(Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put(LEVEL, level);
+		}
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			level = bundle.getInt(LEVEL);
+		}
+	}
+
+	public static class SightBuff extends FlavourBuff {
+		public static final float DURATION = 50f;
+
+		private int distance;
+
+		{
+			type = buffType.POSITIVE;
+		}
+
+		public void set(int distance) {
+			this.distance = distance;
+		}
+
+		public int distance() {
+			return this.distance;
+		}
+
+		@Override
+		public void detach() {
+			super.detach();
+			Dungeon.observe();
+			GameScene.updateFog();
+		}
+	}
+
 	//new buff here
 
 	public static final int MAX_TALENT_TIERS = 4;
@@ -2513,6 +2710,9 @@ public enum Talent {
 				break;
 			case MARI:
 				Collections.addAll(tierTalents, MARI_T1_1, MARI_T1_2, MARI_T1_3, MARI_T1_4);
+				break;
+			case KURUMI:
+				Collections.addAll(tierTalents, KURUMI_T1_1, KURUMI_T1_2, KURUMI_T1_3, KURUMI_T1_4);
 				break;
 			case WARRIOR:
 				Collections.addAll(tierTalents, HEARTY_MEAL, VETERANS_INTUITION, PROVOKED_ANGER, IRON_WILL);
@@ -2576,6 +2776,9 @@ public enum Talent {
 			case MARI:
 				Collections.addAll(tierTalents, MARI_T2_1, MARI_T2_2, MARI_T2_3, MARI_T2_4, MARI_T2_5);
 				break;
+			case KURUMI:
+				Collections.addAll(tierTalents, KURUMI_T2_1, KURUMI_T2_2, KURUMI_T2_3, KURUMI_T2_4, KURUMI_T2_5);
+				break;
 			case WARRIOR:
 				Collections.addAll(tierTalents, IRON_STOMACH, LIQUID_WILLPOWER, RUNIC_TRANSFERENCE, LETHAL_MOMENTUM, IMPROVISED_PROJECTILES);
 				break;
@@ -2637,6 +2840,9 @@ public enum Talent {
 				break;
 			case MARI:
 				Collections.addAll(tierTalents, MARI_T3_1, MARI_T3_2);
+				break;
+			case KURUMI:
+				Collections.addAll(tierTalents, KURUMI_T3_1, KURUMI_T3_2);
 				break;
 			case WARRIOR:
 				Collections.addAll(tierTalents, HOLD_FAST, STRONGMAN);
@@ -2749,6 +2955,12 @@ public enum Talent {
 				break;
 			case SYMBOL_OF_PEACE:
 				Collections.addAll(tierTalents, MARI_EX2_1, MARI_EX2_2, MARI_EX2_3);
+				break;
+			case GUN_STORM:
+				Collections.addAll(tierTalents, KURUMI_EX1_1, KURUMI_EX1_2, KURUMI_EX1_3);
+				break;
+			case SHIELD_DEPLOY:
+				Collections.addAll(tierTalents, KURUMI_EX2_1, KURUMI_EX2_2, KURUMI_EX2_3);
 				break;
 			case BERSERKER:
 				Collections.addAll(tierTalents, ENDLESS_RAGE, DEATHLESS_FURY, ENRAGED_CATALYST);
@@ -3007,6 +3219,7 @@ public enum Talent {
 				|| hero.hasTalent(Talent.YUZU_T2_1)
 				|| hero.hasTalent(Talent.IZUNA_T2_1)
 				|| hero.hasTalent(Talent.MIKA_T2_1)
-				|| hero.hasTalent(Talent.MARI_T2_1);
+				|| hero.hasTalent(Talent.MARI_T2_1)
+				|| hero.hasTalent(Talent.KURUMI_T2_1);
 	}
 }

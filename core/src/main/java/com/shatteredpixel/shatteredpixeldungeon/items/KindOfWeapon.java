@@ -22,11 +22,11 @@
 package com.shatteredpixel.shatteredpixeldungeon.items;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GunStorm;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
@@ -88,6 +88,40 @@ abstract public class KindOfWeapon extends EquipableItem {
 				}
 			});
 		} else if (this instanceof HG && hero.subClass == HeroSubClass.DOUBLE_BARREL && action.equals(AC_EQUIP)){ //the others are same with champion
+			usesTargeting = false;
+			String primaryName = Messages.titleCase(hero.belongings.weapon != null ? hero.belongings.weapon.trueName() : Messages.get(KindOfWeapon.class, "empty"));
+			String secondaryName = Messages.titleCase(hero.belongings.secondWep != null ? hero.belongings.secondWep.trueName() : Messages.get(KindOfWeapon.class, "empty"));
+			if (primaryName.length() > 18) primaryName = primaryName.substring(0, 15) + "...";
+			if (secondaryName.length() > 18) secondaryName = secondaryName.substring(0, 15) + "...";
+			GameScene.show(new WndOptions(
+					new ItemSprite(this),
+					Messages.titleCase(name()),
+					Messages.get(KindOfWeapon.class, "which_equip_msg"),
+					Messages.get(KindOfWeapon.class, "which_equip_primary", primaryName),
+					Messages.get(KindOfWeapon.class, "which_equip_secondary", secondaryName)
+			){
+				@Override
+				protected void onSelect(int index) {
+					super.onSelect(index);
+					if (index == 0 || index == 1){
+						int slot = Dungeon.quickslot.getSlot( KindOfWeapon.this );
+						slotOfUnequipped = -1;
+						if (index == 0) {
+							doEquip(hero);
+						} else {
+							equipSecondary(hero);
+						}
+						if (slot != -1) {
+							Dungeon.quickslot.setSlot( slot, KindOfWeapon.this );
+							updateQuickslot();
+						} else if (slotOfUnequipped != -1 && defaultAction() != null) {
+							Dungeon.quickslot.setSlot( slotOfUnequipped, KindOfWeapon.this );
+							updateQuickslot();
+						}
+					}
+				}
+			});
+		} else if (hero.heroClass == HeroClass.KURUMI && action.equals(AC_EQUIP)){ //the others are same with champion
 			usesTargeting = false;
 			String primaryName = Messages.titleCase(hero.belongings.weapon != null ? hero.belongings.weapon.trueName() : Messages.get(KindOfWeapon.class, "empty"));
 			String secondaryName = Messages.titleCase(hero.belongings.secondWep != null ? hero.belongings.secondWep.trueName() : Messages.get(KindOfWeapon.class, "empty"));
@@ -249,21 +283,29 @@ abstract public class KindOfWeapon extends EquipableItem {
 			hero.belongings.secondWep = null;
 		}
 
+		boolean result;
+
 		if (super.doUnequip( hero, collect, single )) {
 
 			if (!second){
 				hero.belongings.weapon = null;
 			}
-			return true;
+			result = true;
 
 		} else {
 
 			if (second){
 				hero.belongings.secondWep = this;
 			}
-			return false;
+			result = false;
 
 		}
+
+		if (hero.subClass == HeroSubClass.GUN_STORM) {
+			Buff.affect(hero, GunStorm.class).checkWeapon(hero);
+		}
+
+		return result;
 	}
 
 	public int min(){

@@ -27,10 +27,10 @@ public class SpringPunch extends GL implements SpecialGun {
 
     @Override
     public Bullet knockBullet(){
-        return new FunnyFireworkBullet();
+        return new SpringPunchBullet();
     }
 
-    public class FunnyFireworkBullet extends GLBullet {
+    public class SpringPunchBullet extends GLBullet {
         @Override
         public int proc(Char attacker, Char defender, int damage) {
             float dmg = damage;
@@ -41,8 +41,8 @@ public class SpringPunch extends GL implements SpecialGun {
         }
 
         @Override
-        protected void onThrow(int cell) {
-            super.onThrow(cell);
+        public void shoot(int cell, boolean useRound) {
+            super.shoot(cell, useRound);
 
             WandOfBlastWave.BlastWave.blast(cell);
             boolean throwChar = false;
