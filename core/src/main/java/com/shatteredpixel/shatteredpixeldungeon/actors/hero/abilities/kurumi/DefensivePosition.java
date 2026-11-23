@@ -5,6 +5,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
@@ -29,6 +30,9 @@ public class DefensivePosition extends ArmorAbility {
 
     @Override
     protected void activate(ClassArmor armor, Hero hero, Integer target) {
+        armor.charge -= chargeUse( hero );
+        armor.updateQuickslot();
+        Invisibility.dispel();
         hero.busy();
         hero.sprite.operate(hero.pos);
         hero.spend(Actor.TICK);
@@ -57,7 +61,7 @@ public class DefensivePosition extends ArmorAbility {
                 gun.manualOverLoad(1, hero.pointsInTalent(Talent.KURUMI_ARMOR1_2)-1);
             }
             if (hero.belongings.secondWep() instanceof Gun) {
-                Gun gun = (Gun) hero.belongings.weapon();
+                Gun gun = (Gun) hero.belongings.secondWep();
                 gun.manualOverLoad(1, hero.pointsInTalent(Talent.KURUMI_ARMOR1_2)-1);
             }
         }

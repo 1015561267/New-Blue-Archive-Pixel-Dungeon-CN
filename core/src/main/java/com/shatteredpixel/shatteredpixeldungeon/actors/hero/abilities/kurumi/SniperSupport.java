@@ -92,7 +92,6 @@ public class SniperSupport extends ArmorAbility {
                         }
                     };
                     CellEmitter.center(ch.pos).burst(SnipeParticle.factory(ch, bullet, callback), 1);
-
                 }
             });
         } else {
@@ -108,7 +107,7 @@ public class SniperSupport extends ArmorAbility {
         }
 
         Invisibility.dispel();
-//        armor.charge -= chargeUse(hero);
+        armor.charge -= chargeUse(hero);
         armor.updateQuickslot();
     }
 
