@@ -1481,7 +1481,7 @@ public class Badges {
 		if (seen >= 80) {
 			badge = Badge.DRESSING_EXPERT_4;
 		}
-		if (seen >= 108) {
+		if (seen >= 117) {
 			badge = Badge.DRESSING_EXPERT_5;
 		}
 
