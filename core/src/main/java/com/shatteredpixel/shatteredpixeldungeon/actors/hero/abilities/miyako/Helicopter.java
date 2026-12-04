@@ -107,11 +107,6 @@ public class Helicopter extends ArmorAbility {
                                     protected void onComplete() {
                                         super.onComplete();
                                         gun.shoot(enemy.pos, 0, 1f, true, true, null);
-                                        //Gun.Bullet bullet = gun.knockBullet();
-                                        //bullet.setIgnoreWall(true);
-                                        //bullet.cast(hero, enemy.pos);
-                                        //hero.spend(-bullet.delayFactor(hero)); //투척에 필요한 턴 수를 뺀다.
-                                        //System.out.println("enemy pos: "+enemy.pos);
                                     }
                                 });
                             }

@@ -22,7 +22,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.journal;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
 import com.shatteredpixel.shatteredpixeldungeon.items.Ankh;
 import com.shatteredpixel.shatteredpixeldungeon.items.ArcaneResin;
@@ -108,6 +107,18 @@ import com.shatteredpixel.shatteredpixeldungeon.items.quest.GooBlob;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.ImpStatue;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.MetalShard;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.VaultBeacon;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.ArisSticker;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.Bottle;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.BucketList;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.Corsage;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.DisposableFlashBang;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.Drone;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.FadedCD;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.Feather;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.Handkerchief;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.Notepad;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.Pillow;
+import com.shatteredpixel.shatteredpixeldungeon.items.remains.WornNametag;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.ArisRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.HoshinoRemain;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.nba.IzunaRemain;
@@ -143,7 +154,6 @@ import com.watabou.utils.Bundle;
 import com.watabou.utils.DeviceCompat;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 
@@ -308,7 +318,8 @@ public enum Catalog {
 				GooBlob.class, TengusMask.class, MetalShard.class, KingsCrown.class,
 				LiquidMetal.class, ArcaneResin.class, GunSmithingTool.class ,
 				ArisRemain.class, NonomiRemain.class, MiyakoRemain.class, HoshinoRemain.class, ShirokoRemain.class, NoaRemain.class, MiyuRemain.class, YuzuRemain.class, IzunaRemain.class, MikaRemain.class,MariRemain.class);
-	}
+                //ArisSticker.class, BucketList.class, WornNametag.class, Pillow.class, Drone.class, Notepad.class, Bottle.class, FadedCD.class, Handkerchief.class, Feather.class, Corsage.class, DisposableFlashBang.class);
+    }
 
 	//old badges for pre-2.5
 	public static LinkedHashMap<Catalog, Badges.Badge> catalogBadges = new LinkedHashMap<>();
@@ -476,5 +487,14 @@ public enum Catalog {
 		}
 
 	}
-	
+
+	public static void unload(){
+		for (Catalog cat : values()) {
+			for (Class cls : cat.seen.keySet()){
+				cat.seen.put(cls, false);
+				cat.useCount.put(cls, 0);
+			}
+		}
+	}
+
 }

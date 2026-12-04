@@ -115,14 +115,17 @@ public class GunStorm extends Buff implements ActionIndicator.Action {
         return abilityType;
     }
 
-    public static boolean checkAvailableGuns(Hero hero) {
+    public static boolean checkAvailableGuns(Hero hero, AbilityType type) {
         KindOfWeapon w1 = hero.belongings.weapon;
         KindOfWeapon w2 = hero.belongings.secondWep;
 
         boolean w1Available = w1 instanceof Gun && ((Gun) w1).round() > 0;
         boolean w2Available = w2 instanceof Gun && ((Gun) w2).round() > 0;
 
-        return w1Available || w2Available;
+        if (type == AbilityType.NONE || type == AbilityType.SINGLE_GUN || type == AbilityType.DOUBLE_GUN || type == AbilityType.GUN_N_SHIELD) {
+            return w1Available || w2Available;
+        }
+        return w1Available && w2Available;
     }
 
     @Override
@@ -310,7 +313,7 @@ public class GunStorm extends Buff implements ActionIndicator.Action {
     @Override
     public void doAction() {
         if (abilityType() == AbilityType.NONE) return;
-        if (!checkAvailableGuns((Hero)target)) { //쏠 수 있는 총이 하나도 없으면
+        if (!checkAvailableGuns((Hero)target, abilityType())) { //쏠 수 있는 총이 하나라도 없으면
             reloadAllGuns((Hero)target, ((Hero) target).belongings.weapon, ((Hero) target).belongings.secondWep);
             return;
         }
@@ -482,8 +485,8 @@ public class GunStorm extends Buff implements ActionIndicator.Action {
 
         if (gun1 != null) {
             if (gun1.round() < gun1.maxRound()) {
-                gun1.quickReload();
                 reloadTurns += gun1.reloadTime();
+                gun1.quickReload();
             } else {
                 gun1Full = true; //탄창이 가득찬 경우 재장전이 불필요함
             }
@@ -493,8 +496,8 @@ public class GunStorm extends Buff implements ActionIndicator.Action {
 
         if (gun2 != null) {
             if (gun2.round() < gun2.maxRound()) {
-                gun2.quickReload();
                 reloadTurns += gun2.reloadTime();
+                gun2.quickReload();
             } else {
                 gun2Full = true; //탄창이 가득찬 경우 재장전이 불필요함
             }
@@ -517,6 +520,10 @@ public class GunStorm extends Buff implements ActionIndicator.Action {
     }
 
     public static void shoot(Hero hero, Gun gun, int cell) {
+        if (gun.round() <= 0) {
+            reloadAllGuns(hero, gun, null);
+            return;
+        }
         hero.busy();
         gun.shoot(cell);
     }
@@ -796,11 +803,14 @@ public class GunStorm extends Buff implements ActionIndicator.Action {
 
     //더블 MG
     public static void serialShot(Hero hero, Gun gun1, Gun gun2, int cell) {
-        hero.busy();
-        hero.sprite.zap(cell);
 
         float delay = Math.max(gun1.knockBullet().delayFactor(hero), gun2.knockBullet().delayFactor(hero));
         Ballistica aim = new Ballistica(hero.pos, cell, Ballistica.DASH);
+        if (aim.collisionPos == hero.pos) return;
+
+        hero.busy();
+        hero.sprite.zap(cell);
+        
         int distance = Dungeon.level.distance(hero.pos, aim.collisionPos);
         int count = 0;
         Gun.HitProc hitProc = new Gun.HitProc() {
