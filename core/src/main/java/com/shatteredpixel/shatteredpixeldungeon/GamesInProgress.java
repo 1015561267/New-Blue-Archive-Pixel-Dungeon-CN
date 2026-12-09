@@ -231,4 +231,13 @@ public class GamesInProgress {
         }
         return false;
     }
+
+	public static boolean checkFoxEX1(){
+		for (int i = 1; i <= MAX_SLOTS; i++){
+			Info curr = check(i);
+			if(curr!=null&&curr.heroClass==HeroClass.KURUMI && curr.subClass==HeroSubClass.GUN_STORM)
+				return true;
+		}
+		return false;
+	}
 }

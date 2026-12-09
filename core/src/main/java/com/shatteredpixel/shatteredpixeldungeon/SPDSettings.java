@@ -489,6 +489,13 @@ public class SPDSettings extends GameSettings {
         return getBoolean(RABBIT_ENHANCE, false );
     }
 
+	public static final String FOX_ENHANCE     = "fox_enhance";
+	public static void foxEnhance( boolean value ){
+		put( FOX_ENHANCE, value );
+	}
+	public static boolean foxEnhance(){return getBoolean(FOX_ENHANCE, false );}
+
+
 	//Preferences
 
 	public static final String KEY_AUTO_DEW_COLLECT = "auto_dew_collect";

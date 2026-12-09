@@ -94,6 +94,7 @@ public abstract class RemainsItem extends Item {
 
 	public static RemainsItem get(HeroClass cls){
 		switch (cls){
+			/*
 			case ARIS: default:
 				return new ArisSticker();
 			case NONOMI:
@@ -118,7 +119,9 @@ public abstract class RemainsItem extends Item {
 				return new Corsage();
             case KURUMI:
 				return new DisposableFlashBang();
-			case WARRIOR:
+
+			 */
+			case WARRIOR:default:
 				return new SealShard();
 			case MAGE:
 				return new BrokenStaff();

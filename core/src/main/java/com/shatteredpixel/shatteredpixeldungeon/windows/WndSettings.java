@@ -408,6 +408,7 @@ public class WndSettings extends WndTabbed {
 		CheckBox chkFont;
 		CheckBox chkVibrate;
         CheckBox rabbitEnhance;
+		CheckBox foxEnhance;
 
 		@Override
 		protected void createChildren() {
@@ -661,6 +662,35 @@ public class WndSettings extends WndTabbed {
             rabbitEnhance.checked(SPDSettings.rabbitEnhance());
             rabbitEnhance.enable(!(Game.scene() instanceof GameScene));
             add(rabbitEnhance);
+
+			/*
+			foxEnhance = new CheckBox("改变胡桃Ex1效果"){
+				@Override
+				protected void onClick() {
+					super.onClick();
+					if(GamesInProgress.checkFoxEX1()){
+						checked(!checked());
+						ShatteredPixelDungeon.scene().add(new WndMessage("有未完成的胡桃Ex1游戏存档！\n由于程序代码为挂载形式，为避免程序出现非预期的状况，请完成或删除相关存档。"));
+					}else {
+						if(checked()) {
+							ShatteredPixelDungeon.scene().add(new WndMessage("该设置会改变或增强胡桃的Ex1的大部分技能效果，具体如下：\n" +
+									"双持AR:\n" +
+									"双持SG:\n" +
+									"双持HG:\n" +
+									"双持MG:\n" +
+									"双持SMG:\n" +
+									"双持SR:\n" +
+									"——by _Teller_(至于为什么这么做，在不开这个设置的情况下打一把，就明白了)"));
+						}
+						SPDSettings.foxEnhance(checked());
+						foxEnhance.checked(SPDSettings.foxEnhance());
+					}
+				}
+			};
+			foxEnhance.checked(SPDSettings.foxEnhance());
+			foxEnhance.enable(!(Game.scene() instanceof GameScene));
+			add(foxEnhance);
+			*/
 		}
 
 		@Override
@@ -702,12 +732,14 @@ public class WndSettings extends WndTabbed {
 				chkFont.setRect(0, sep2.y + 1 + GAP, width/2-1, BTN_HEIGHT);
 				chkVibrate.setRect(chkFont.right()+2, chkFont.top(), width/2-1, BTN_HEIGHT);
                 rabbitEnhance.setRect(0, chkVibrate.bottom() + 1 + GAP, width, BTN_HEIGHT);
+				//foxEnhance.setRect(0, rabbitEnhance.bottom() + 1 + GAP, width, BTN_HEIGHT);
 				height = rabbitEnhance.bottom();
 
 			} else {
 				chkFont.setRect(0, sep2.y + 1 + GAP, width, BTN_HEIGHT);
 				chkVibrate.setRect(0, chkFont.bottom() + GAP, width, BTN_HEIGHT);
                 rabbitEnhance.setRect(0, chkVibrate.bottom() + 1 + GAP, width, BTN_HEIGHT);
+				//foxEnhance.setRect(0, rabbitEnhance.bottom() + 1 + GAP, width, BTN_HEIGHT);
 				height = rabbitEnhance.bottom();
 			}
 		}

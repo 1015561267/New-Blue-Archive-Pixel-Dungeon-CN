@@ -28,6 +28,8 @@ import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
@@ -72,6 +74,7 @@ import com.watabou.utils.PathFinder;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class GunStorm extends Buff implements ActionIndicator.Action {
@@ -220,6 +223,9 @@ public class GunStorm extends Buff implements ActionIndicator.Action {
                 delay = 0;
             }
             if (abilityType() == AbilityType.DUEL_HG) {
+                if(SPDSettings.foxEnhance()){
+                    return Messages.get(this, "desc_"+abilityType().name()+"_enhance", Messages.decimalFormat("#.##", delay));
+                }
                 return Messages.get(this, "desc_"+abilityType().name(), Messages.decimalFormat("#.##", 0.5f*delay));
             }
             return Messages.get(this, "desc_"+abilityType().name(), Messages.decimalFormat("#.##", delay));
@@ -349,6 +355,11 @@ public class GunStorm extends Buff implements ActionIndicator.Action {
             return;
         }
 
+        if(SPDSettings.foxEnhance() && abilityType() == AbilityType.DUEL_SG){
+            GameScene.selectCell(sgShooter);
+            return;
+        }
+
         Char lastTarget = QuickSlotButton.lastTarget;
 
         boolean hasValidTarget = lastTarget != null &&
@@ -451,6 +462,18 @@ public class GunStorm extends Buff implements ActionIndicator.Action {
     }
 
     private CellSelector.Listener shooter = new CellSelector.Listener() {
+        @Override
+        public void onSelect( Integer cell ) {
+            performAction(cell);
+        }
+
+        @Override
+        public String prompt() {
+            return Messages.get(GunStorm.class, "prompt");
+        }
+    };
+
+    private CellSelector.Listener sgShooter = new CellSelector.Listener() {
         @Override
         public void onSelect( Integer cell ) {
             performAction(cell);
@@ -727,54 +750,221 @@ public class GunStorm extends Buff implements ActionIndicator.Action {
 
     //더블 HG
     public static void showTime(Hero hero, Gun gun1, Gun gun2) {
-        hero.busy();
-        int index = Random.Int(8);
-        int cell = hero.pos+PathFinder.NEIGHBOURS8[index];
-        int oppositeCell = hero.pos+PathFinder.NEIGHBOURS8[7-index];
-        float delay = Math.max(gun1.knockBullet().delayFactor(hero), gun2.knockBullet().delayFactor(hero));
 
-        hero.sprite.zap(cell);
-        int distance = 1;
-        int degree = 90;
+        if(SPDSettings.foxEnhance()){
+            hero.busy();
 
-        Gun.HitProc hitProc = new Gun.HitProc() {
-            @Override
-            public int proc(Char attacker, Char defender, int damage) {
-                return abilityDamage(hero, 0.5f, damage);
+            int rounds = gun1.round()+gun2.round();
+            float delay = Math.max(gun1.knockBullet().delayFactor(hero), gun2.knockBullet().delayFactor(hero));
+            boolean isPrimaryGun = gun1.round() >= gun2.round();
+            final int[] round = {gun1.round(), gun2.round()};
+
+            final boolean[] flag = {false};
+
+            final boolean[] temp = {false};
+
+            for (int i = 0; i < rounds; i++) {
+
+                int finalc = hero.pos;
+                do {
+                    int c = hero.pos+PathFinder.NEIGHBOURS9[Random.Int(9)];
+                    Ballistica aim = new Ballistica(hero.pos, c, Ballistica.MAGIC_BOLT);
+                    finalc = aim.collisionPos;
+                }while (finalc == hero.pos && (Actor.findChar(finalc)==null && Random.Int(2)<1 ));//lower chance to shoot empty
+
+                int finalI = i;
+                boolean finalIsPrimaryGun = isPrimaryGun;
+                Gun.HitProc hitProc = new Gun.HitProc() {
+                    @Override
+                    public int proc(Char attacker, Char defender, int damage) {
+                        return abilityDamage(hero, 1f, damage);
+                    }
+                };
+
+
+                final int finalC = finalc;
+                Char enemy = Actor.findChar(finalC);
+
+                Dungeon.hero.sprite.parent.add(new Tweener(Dungeon.hero.sprite.parent, finalI * 0.1f) {
+                    @Override
+                    protected void updateValues(float progress) {}
+
+                    @Override
+                    protected void onComplete() {
+                        CellEmitter.heroCenter(hero.pos).burst(BulletParticle.factory(DungeonTilemap.tileCenterToWorld(finalC)), 3);
+                        if (finalIsPrimaryGun) {
+                            gun1.burstShoot(finalC, 0, 1f, false, true, hitProc);
+                        } else {
+                            gun2.burstShoot(finalC, 0, 1f, false, true, hitProc);
+                        }
+
+                        if(enemy!=null && !enemy.isAlive() && enemy.alignment == Char.Alignment.ENEMY){
+                            flag[0] = true;
+                        }
+
+                        if(flag[0]){
+                            gun1.quickReload();
+                            gun2.quickReload();
+
+                            for(int j=0;j<8;j++){
+                                Char tempChar = Actor.findChar(hero.pos + PathFinder.NEIGHBOURS8[j]);
+                                if(tempChar!=null && tempChar.isAlive() && tempChar.alignment == Char.Alignment.ENEMY){
+                                    temp[0] = true;
+                                }
+                            }
+                        }
+
+                        if (finalI == rounds-1) {
+                            if(temp[0]){
+                                showTime(hero,gun1,gun2);
+                                hero.spendAndNext(0f);
+                            }else
+                                hero.spendAndNext(delay);
+                        }
+                    }
+                });
+
+                if (round[0] > 0 && round[1] > 0) {
+                    isPrimaryGun = !isPrimaryGun;
+                }
+                round[!isPrimaryGun ? 0 : 1]--;
             }
-        };
-
-        //정면 범위 타격
-        Ballistica aim = new Ballistica(hero.pos, cell, Ballistica.WONT_STOP);
-        ConeAOE aoe = new ConeAOE(aim, distance, degree, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET);
-        for (int c : aoe.cells) {
-            CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
-            gun1.shootWithoutBullet(c, abilityAccuracy(hero, 2f), false, false, false, hitProc);
         }
 
-        //후면 범위 타격
-        aim = new Ballistica(hero.pos, oppositeCell, Ballistica.WONT_STOP);
-        aoe = new ConeAOE(aim, distance, degree, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET);
-        for (int c : aoe.cells) {
-            CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
-            gun2.shootWithoutBullet(c, abilityAccuracy(hero, 2f), false, false, false, hitProc);
+        else {
+            hero.busy();
+            int index = Random.Int(8);
+            int cell = hero.pos + PathFinder.NEIGHBOURS8[index];
+            int oppositeCell = hero.pos + PathFinder.NEIGHBOURS8[7 - index];
+            float delay = Math.max(gun1.knockBullet().delayFactor(hero), gun2.knockBullet().delayFactor(hero));
+
+            hero.sprite.zap(cell);
+            int distance = 1;
+            int degree = 90;
+
+            Gun.HitProc hitProc = new Gun.HitProc() {
+                @Override
+                public int proc(Char attacker, Char defender, int damage) {
+                    return abilityDamage(hero, 0.5f, damage);
+                }
+            };
+
+            //정면 범위 타격
+            Ballistica aim = new Ballistica(hero.pos, cell, Ballistica.WONT_STOP);
+            ConeAOE aoe = new ConeAOE(aim, distance, degree, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET);
+            for (int c : aoe.cells) {
+                CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+                gun1.shootWithoutBullet(c, abilityAccuracy(hero, 2f), false, false, false, hitProc);
+            }
+
+            //후면 범위 타격
+            aim = new Ballistica(hero.pos, oppositeCell, Ballistica.WONT_STOP);
+            aoe = new ConeAOE(aim, distance, degree, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET);
+            for (int c : aoe.cells) {
+                CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+                gun2.shootWithoutBullet(c, abilityAccuracy(hero, 2f), false, false, false, hitProc);
+            }
+
+            //격발 이펙트
+            CellEmitter.heroCenter(hero.pos).burst(BulletParticle.factory(DungeonTilemap.tileCenterToWorld(cell)), 6);
+            CellEmitter.heroCenter(hero.pos).burst(BulletParticle.factory(DungeonTilemap.tileCenterToWorld(oppositeCell)), 6);
+            //격발 사운드
+            gun1.knockBullet().throwSound();
+            gun2.knockBullet().throwSound();
+            //탄환 소모
+            gun1.useRound();
+            gun2.useRound();
+
+            hero.spendAndNext(delay / 2);
         }
-
-        //격발 이펙트
-        CellEmitter.heroCenter(hero.pos).burst(BulletParticle.factory(DungeonTilemap.tileCenterToWorld(cell)), 6);
-        CellEmitter.heroCenter(hero.pos).burst(BulletParticle.factory(DungeonTilemap.tileCenterToWorld(oppositeCell)), 6);
-        //격발 사운드
-        gun1.knockBullet().throwSound();
-        gun2.knockBullet().throwSound();
-        //탄환 소모
-        gun1.useRound();
-        gun2.useRound();
-
-        hero.spendAndNext(delay/2);
     }
 
     //더블 SG
     public static void spreadShot(Hero hero, Gun gun1, Gun gun2, int cell) {
+
+        if(SPDSettings.foxEnhance()){
+
+            if(Actor.findChar(cell)!=null || !(Dungeon.level.passable[cell])){
+                hero.yellI("bad_location");
+                return;
+            }
+
+            int distance = 4;
+            float degree = 90;
+
+            int rounds = gun1.round()+gun2.round();
+            float totaldelay= gun1.knockBullet().delayFactor(hero) * gun1.round() + gun2.knockBullet().delayFactor(hero) * gun2.round();
+
+            final int[] round = {gun1.round(), gun2.round()};
+
+            boolean isPrimaryGun = gun1.round() >= gun2.round();
+
+            for (int i = 0; i < rounds; i++) {
+
+                int c = cell;
+
+                for(int j = 0;j < 8; j++)
+                {
+                    c = PathFinder.NEIGHBOURS8[Random.Int(8)];
+                }
+
+                Ballistica aim = new Ballistica(hero.pos, c, Ballistica.WONT_STOP);
+                ConeAOE aoe = new ConeAOE(aim, distance, degree, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET);
+
+                if (round[0] > 0 && round[1] > 0) {
+                    isPrimaryGun = !isPrimaryGun;
+                }
+
+                ArrayList<Char> affected = new ArrayList<>();
+                boolean finalIsPrimaryGun = isPrimaryGun;
+                int finalI = i;
+                Dungeon.hero.sprite.parent.add(new Tweener(Dungeon.hero.sprite.parent, c * 0.1f) {
+                    @Override
+                    protected void updateValues(float progress) {}
+
+                    @Override
+                    protected void onComplete() {
+                        for (int temp : aoe.cells) {
+                            CellEmitter.heroCenter(hero.pos).burst(BulletParticle.factory(DungeonTilemap.tileCenterToWorld(temp)), 3);
+                            CellEmitter.get(temp).burst(SmokeParticle.FACTORY, 4);
+                            if(Actor.findChar(temp)!=null){
+                                Char enemy = Actor.findChar(temp);
+                                if (finalIsPrimaryGun) {
+                                    gun1.shootWithoutBullet(temp, abilityAccuracy(hero, 1f), false, false, false, new Gun.HitProc() {
+                                        @Override
+                                        public int proc(Char attacker, Char defender, int damage) {
+                                            return abilityDamage(hero, 1f, damage);
+                                        }
+                                    });
+                                    hero.spendAndNext(0f);
+                                } else {
+                                    gun2.shootWithoutBullet(temp, abilityAccuracy(hero, 1f), false, false, false, new Gun.HitProc() {
+                                        @Override
+                                        public int proc(Char attacker, Char defender, int damage) {
+                                            return abilityDamage(hero, 1f, damage);
+                                        }
+                                    });
+                                }
+                            }
+                        }
+
+                        if (finalI == rounds-1) {
+                            hero.spendAndNext(totaldelay);
+                        }
+                    }
+                });
+
+
+                if (round[0] > 0 && round[1] > 0) {
+                    isPrimaryGun = !isPrimaryGun;
+                }
+                round[!isPrimaryGun ? 0 : 1]--;
+            }
+
+        }
+
+
+
         hero.busy();
         hero.sprite.zap(cell, new Callback() {
             @Override
