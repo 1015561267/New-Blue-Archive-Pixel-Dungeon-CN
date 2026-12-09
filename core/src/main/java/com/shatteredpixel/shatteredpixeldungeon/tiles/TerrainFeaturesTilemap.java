@@ -5,6 +5,9 @@
  * Shattered Pixel Dungeon
  * Copyright (C) 2014-2026 Evan Debenham
  *
+ * Blue Archive Pixel Dungeon
+ * Copyright (C) 2023-2026 Hoto-Mocha
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
@@ -25,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.LastShopLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.levels.TrainBossLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
 import com.watabou.noosa.Image;
@@ -94,6 +98,8 @@ public class TerrainFeaturesTilemap extends DungeonTilemap {
 			return 135 + 16*stage;
 
 		} else if (tile == Terrain.STATUE || tile == Terrain.STATUE_SP) {
+			//열차 보스전은 좌석·기둥·환기 박스를 타일셋에, 승강장 철조망을 커스텀 타일로 직접 그린다
+			if (Dungeon.level instanceof TrainBossLevel) return -1;
 			return 136 + 16*stage;
 
 		} else if (tile == Terrain.REGION_DECO) {

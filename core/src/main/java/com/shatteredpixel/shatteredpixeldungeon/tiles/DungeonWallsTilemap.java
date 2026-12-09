@@ -5,6 +5,9 @@
  * Shattered Pixel Dungeon
  * Copyright (C) 2014-2026 Evan Debenham
  *
+ * Blue Archive Pixel Dungeon
+ * Copyright (C) 2023-2026 Hoto-Mocha
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
@@ -23,6 +26,7 @@ package com.shatteredpixel.shatteredpixeldungeon.tiles;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.levels.TrainBossLevel;
 
 import java.util.HashSet;
 
@@ -95,6 +99,13 @@ public class DungeonWallsTilemap extends DungeonTilemap {
 		} else if (Dungeon.level.insideMap(pos) && map[pos+mapWidth] == Terrain.CRYSTAL_DOOR ) {
 			return DungeonTileSheet.DOOR_OVERHANG_CRYSTAL;
 		} else if (pos + mapWidth < size && map[pos+mapWidth] == Terrain.STATUE){
+			//열차 보스전의 석상 자리는 한 칸짜리 커스텀 그림이라 윗칸에 걸치는 석상 머리를 그리지 않는다
+			//단, 1·2호차 좌석은 45도 시점 그림이라 등받이가 윗칸으로 살짝 튀어나온다
+			if (Dungeon.level instanceof TrainBossLevel){
+				TrainBossLevel.State st = ((TrainBossLevel) Dungeon.level).state();
+				return st == TrainBossLevel.State.CAR_1 || st == TrainBossLevel.State.CAR_2
+						? DungeonTileSheet.STATUE_OVERHANG : -1;
+			}
 			return DungeonTileSheet.STATUE_OVERHANG;
 		} else if (pos + mapWidth < size && map[pos+mapWidth] == Terrain.STATUE_SP){
 			return DungeonTileSheet.STATUE_SP_OVERHANG;

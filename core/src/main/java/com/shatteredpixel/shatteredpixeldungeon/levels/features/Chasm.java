@@ -5,6 +5,9 @@
  * Shattered Pixel Dungeon
  * Copyright (C) 2014-2026 Evan Debenham
  *
+ * Blue Archive Pixel Dungeon
+ * Copyright (C) 2023-2026 Hoto-Mocha
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
@@ -34,6 +37,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfFe
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
+import com.shatteredpixel.shatteredpixeldungeon.levels.TrainBossLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.WeakFloorRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -62,7 +66,11 @@ public class Chasm implements Hero.Doom {
 				GameScene.show(
 						new WndOptions( new Image(Dungeon.level.tilesTex(), 176, 16, 16, 16),
 								Messages.get(Chasm.class, "chasm"),
-								Messages.get(Chasm.class, "jump"),
+								//열차 보스전 도중에는 떨어지면 보스전이 보상 없이 끝난다는 것을 알려 준다
+								Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.TrainBossLevel
+										&& ((com.shatteredpixel.shatteredpixeldungeon.levels.TrainBossLevel) Dungeon.level).fightActive()
+										? Messages.get(com.shatteredpixel.shatteredpixeldungeon.levels.TrainBossLevel.class, "jump_warn")
+										: Messages.get(Chasm.class, "jump"),
 								Messages.get(Chasm.class, "yes"),
 								Messages.get(Chasm.class, "no") ) {
 
@@ -101,6 +109,16 @@ public class Chasm implements Hero.Doom {
 		jumpConfirmed = false;
 				
 		Sample.INSTANCE.play( Assets.Sounds.FALLING );
+
+		//열차 보스전 도중에 떨어지면 다음 층으로 내려가지 않고, 같은 층 승강장에 떨어지며 보스전이 끝난다
+		if (Dungeon.level instanceof TrainBossLevel && ((TrainBossLevel) Dungeon.level).fightActive()){
+			if (Dungeon.hero.isAlive()) {
+				((TrainBossLevel) Dungeon.level).heroFellOff();
+			} else {
+				Dungeon.hero.sprite.visible = false;
+			}
+			return;
+		}
 
 		Level.beforeTransition();
 

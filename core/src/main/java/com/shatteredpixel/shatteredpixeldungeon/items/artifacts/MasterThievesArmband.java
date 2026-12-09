@@ -5,6 +5,9 @@
  * Shattered Pixel Dungeon
  * Copyright (C) 2014-2026 Evan Debenham
  *
+ * Blue Archive Pixel Dungeon
+ * Copyright (C) 2023-2026 Hoto-Mocha
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
@@ -37,6 +40,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ImpShopkeeper;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Surprise;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -122,7 +126,11 @@ public class MasterThievesArmband extends Artifact {
 			} else {
 				Char ch = Actor.findChar(target);
 				if (ch instanceof Shopkeeper){
-					GLog.w( Messages.get(MasterThievesArmband.class, "steal_shopkeeper") );
+					if (ch instanceof ImpShopkeeper) {
+						GLog.w( Messages.get(MasterThievesArmband.class, "steal_shopkeeper_akira") );
+					} else {
+						GLog.w( Messages.get(MasterThievesArmband.class, "steal_shopkeeper_sora") );
+					}
 				} else if (ch.alignment != Char.Alignment.ENEMY
 						&& !(ch instanceof Mimic && ch.alignment == Char.Alignment.NEUTRAL)){
 					GLog.w( Messages.get(MasterThievesArmband.class, "no_target") );

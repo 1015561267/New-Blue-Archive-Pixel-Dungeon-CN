@@ -5,6 +5,9 @@
  * Shattered Pixel Dungeon
  * Copyright (C) 2014-2026 Evan Debenham
  *
+ * Blue Archive Pixel Dungeon
+ * Copyright (C) 2023-2026 Hoto-Mocha
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
@@ -401,6 +404,10 @@ public abstract class Actor implements Bundlable {
 		for (Char ch : chars){
 			if (ch.pos == pos)
 				return ch;
+		}
+		//열차 보스전의 포탑은 3x3 칸을 차지한다
+		if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.TrainBossLevel){
+			return ((com.shatteredpixel.shatteredpixeldungeon.levels.TrainBossLevel) Dungeon.level).bigCharAt(pos);
 		}
 		return null;
 	}

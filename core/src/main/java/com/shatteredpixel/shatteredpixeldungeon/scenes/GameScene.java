@@ -5,6 +5,9 @@
  * Shattered Pixel Dungeon
  * Copyright (C) 2014-2026 Evan Debenham
  *
+ * Blue Archive Pixel Dungeon
+ * Copyright (C) 2023-2026 Hoto-Mocha
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
@@ -353,7 +356,7 @@ public class GameScene extends PixelScene {
 		targetedCells = new Group();
 		add(targetedCells);
 		for (TargetedCell cell : TargetedCell.cells.valueList()){
-			cell.reset(cell.pos, cell.time);
+			cell.reset(cell.pos, cell.time, cell.color);
 			targetedCells.add(cell);
 		}
 
@@ -1240,6 +1243,14 @@ public class GameScene extends PixelScene {
 	public static void effectOverFog( Visual effect ) {
 		if (scene != null) scene.overFogEffects.add( effect );
 	}
+
+	//전장의 안개 위에 그리는 파티클 (높은 곳에서 떨어지는 로켓 등)
+	public static Emitter emitterOverFog() {
+		if (scene == null) return null;
+		Emitter emitter = new Emitter();
+		scene.overFogEffects.add( emitter );
+		return emitter;
+	}
 	
 	public static CheckedCell checkedCell( int pos, int source ){
 		if (scene != null) {
@@ -1251,22 +1262,22 @@ public class GameScene extends PixelScene {
 		}
 	}
 
-	public static TargetedCell targetedCell(int pos, int color, float delay){
-		return targetedCell(pos, delay);
+	public static TargetedCell targetedCell(int pos, float delay){
+		return targetedCell(pos, TargetedCell.DEFAULT_COLOR, delay);
 	}
 
-	public static TargetedCell targetedCell(int pos, float delay){
+	public static TargetedCell targetedCell(int pos, int color, float delay){
 		if (scene != null) {
 			TargetedCell cell;
 			synchronized (TargetedCell.cells) {
 				if (TargetedCell.cells.containsKey(pos)) {
 					cell = TargetedCell.cells.get(pos);
-					cell.reset(pos, Actor.now()+delay);
+					cell.reset(pos, Actor.now()+delay, color);
 					return cell;
 				}
 			}
 			cell = (TargetedCell) scene.targetedCells.recycle(TargetedCell.class);
-			cell.reset(pos, Actor.now()+delay);
+			cell.reset(pos, Actor.now()+delay, color);
 			return cell;
 		} else {
 			return null;
@@ -1391,6 +1402,8 @@ public class GameScene extends PixelScene {
 
 	public static void resetMap() {
 		if (scene != null) {
+			scene.tiles.retexture(Dungeon.level.tilesTex());
+			scene.walls.retexture(Dungeon.level.tilesTex());
 			scene.tiles.map(Dungeon.level.map, Dungeon.level.width() );
 			scene.occlusion.map(Dungeon.level.map, Dungeon.level.width() );
 			scene.visualGrid.map(Dungeon.level.map, Dungeon.level.width() );

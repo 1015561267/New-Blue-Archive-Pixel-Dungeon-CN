@@ -5,6 +5,9 @@
  * Shattered Pixel Dungeon
  * Copyright (C) 2014-2026 Evan Debenham
  *
+ * Blue Archive Pixel Dungeon
+ * Copyright (C) 2023-2026 Hoto-Mocha
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
@@ -45,6 +48,11 @@ public class Assets {
 		public static final String TILES_CITY   = "environment/tiles_city.png";
 		public static final String TILES_HALLS  = "environment/tiles_halls.png";
 
+		//10층 열차 보스전: 객차(1·2호차), 3호차, 지붕. 승강장은 감옥 타일셋 + 선로(TRAIN_TRACK)
+		public static final String TILES_TRAIN_CAR      = "environment/tiles_train_car.png";
+		public static final String TILES_TRAIN_CAR3     = "environment/tiles_train_car3.png";
+		public static final String TILES_TRAIN_ROOF     = "environment/tiles_train_roof.png";
+
 		public static final String TILES_CAVES_CRYSTAL  = "environment/tiles_caves_crystal.png";
 		public static final String TILES_CAVES_GNOLL    = "environment/tiles_caves_gnoll.png";
 
@@ -60,6 +68,19 @@ public class Assets {
 		public static final String SEWER_BOSS       = "environment/custom_tiles/sewer_boss.png";
 		public static final String PRISON_QUEST     = "environment/custom_tiles/prison_quest.png";
 		public static final String PRISON_EXIT      = "environment/custom_tiles/prison_exit.png";
+		public static final String TRAIN_RAIL       = "environment/custom_tiles/train_rail.png";
+		public static final String TRAIN_TRACK      = "environment/custom_tiles/train_track.png";
+		public static final String TRAIN_PLATFORM   = "environment/custom_tiles/train_platform.png";
+		public static final String TRAIN_STAIRS     = "environment/custom_tiles/train_stairs.png";
+		public static final String TRAIN_FENCE      = "environment/custom_tiles/train_fence.png";
+		public static final String TRAIN_DECK       = "environment/custom_tiles/train_deck.png";
+		public static final String TRAIN_ARCH       = "environment/custom_tiles/train_arch.png";
+		public static final String TRAIN_PARKED     = "environment/custom_tiles/train_parked.png";
+		public static final String TRAIN_ROOF_SIDE  = "environment/custom_tiles/train_roof_side.png";
+		public static final String TRAIN_ROOF_SIDE_UPPER = "environment/custom_tiles/train_roof_side_upper.png";
+		public static final String TRAIN_NOSE_UPPER = "environment/custom_tiles/train_nose_upper.png";
+		public static final String TRAIN_NOSE_LOWER = "environment/custom_tiles/train_nose_lower.png";
+		public static final String TRAIN_GANGWAY = "environment/custom_tiles/train_gangway.png";
 		public static final String CAVES_QUEST      = "environment/custom_tiles/caves_quest.png";
 		public static final String CAVES_BOSS       = "environment/custom_tiles/caves_boss.png";
 		public static final String CITY_QUEST       = "environment/custom_tiles/city_quest.png";
@@ -406,5 +427,7 @@ public class Assets {
 		public static final String SORA  = "sprites/sora.png";
 		public static final String AKIRA  = "sprites/akira.png";
 		public static final String MOMOI  = "sprites/momoi.png";
+
+		public static final String HIGHLANDER_TURRET = "sprites/highlander_turret.png";
 	}
 }
