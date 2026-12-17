@@ -1224,7 +1224,8 @@ public enum Talent {
 			if (Ratmogrify.useRatroicEnergy){
 				y = 12;
 			}
-			return x+TALENT_NUMBER*y;
+			//return x+TALENT_NUMBER*y;
+			return x+TALENT_NUMBER*y+Badges.CUSTOM_THRESHOLD;
 		} else {
 			return icon;
 		}
