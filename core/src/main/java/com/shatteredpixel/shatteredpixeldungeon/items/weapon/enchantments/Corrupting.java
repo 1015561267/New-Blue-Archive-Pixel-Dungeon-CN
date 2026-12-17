@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Adrenaline;
@@ -79,11 +80,23 @@ public class Corrupting extends Weapon.Enchantment {
 
 		@Override
 		public void detach() {
-			if (!target.isAlive()){
+			//a non-flying target that died by falling into a chasm is gone, so it is not corrupted.
+			//re-placing a copy on the pit cell would leave it floating over the chasm.
+			boolean fellIntoChasm = !target.flying
+					&& Dungeon.level != null && Dungeon.level.pit[target.pos];
+
+			if (!target.isAlive() && !fellIntoChasm){
+
+				//detach now so that corruption tracker isn't duplicated into the corrupted copy
+				super.detach();
 
 				Mob corrupted = Multiplicity.duplicate((Mob)target);
 
 				if (corrupted != null) {
+					//the copy is restored from the target's bundle, so it carries this tracker too.
+					//remove it so a later death of the copy cannot corrupt it again.
+					corrupted.remove(CorruptingTracker.class);
+
 					target.sprite.killAndErase();
 
 					corrupted.timeToNow();
@@ -99,8 +112,9 @@ public class Corrupting extends Weapon.Enchantment {
 					}
 				}
 
+			} else {
+				super.detach();
 			}
-			super.detach();
 		}
 	}
 	

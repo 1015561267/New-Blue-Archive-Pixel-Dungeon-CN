@@ -814,7 +814,9 @@ public class GameScene extends PixelScene {
 	}
 	
 	public void destroy() {
-		
+		terrainSlide = null;
+		terrainSlideFinish = null;
+
 		//tell the actor thread to finish, then wait for it to complete any actions it may be doing.
 		if (!waitForActorThread( 4500, true )){
 			Throwable t = new Throwable();
@@ -1251,7 +1253,7 @@ public class GameScene extends PixelScene {
 		scene.overFogEffects.add( emitter );
 		return emitter;
 	}
-	
+
 	public static CheckedCell checkedCell( int pos, int source ){
 		if (scene != null) {
 			CheckedCell check = (CheckedCell) scene.checkedCells.recycle(CheckedCell.class);
@@ -1273,11 +1275,11 @@ public class GameScene extends PixelScene {
 				if (TargetedCell.cells.containsKey(pos)) {
 					cell = TargetedCell.cells.get(pos);
 					cell.reset(pos, Actor.now()+delay, color);
-					return cell;
+				} else {
+					cell = (TargetedCell) scene.targetedCells.recycle(TargetedCell.class);
+					cell.reset(pos, Actor.now()+delay, color);
 				}
 			}
-			cell = (TargetedCell) scene.targetedCells.recycle(TargetedCell.class);
-			cell.reset(pos, Actor.now()+delay, color);
 			return cell;
 		} else {
 			return null;
@@ -1412,6 +1414,80 @@ public class GameScene extends PixelScene {
 			scene.walls.map(Dungeon.level.map, Dungeon.level.width() );
 		}
 		updateFog();
+	}
+
+	//지형 그림을 dx만큼 옮겨 놓았다가 duration 동안 제자리로 미끄러뜨린다 (15층 보스전의 터널 이동 연출)
+	//진행 중인 지형 미끄러짐. 새 미끄러짐이 시작되면 이전 것을 즉시 끝내서, 지형이 칸에서 어긋나지 않게 한다
+	private static Tweener terrainSlide = null;
+	private static Runnable terrainSlideFinish = null;
+
+	public static void slideTerrain(float dx, float duration){
+		if (scene == null) return;
+		if (terrainSlide != null){
+			terrainSlideFinish.run();
+			terrainSlide.killAndErase();
+			terrainSlide = null;
+			terrainSlideFinish = null;
+		}
+		final ArrayList<Visual> vs = new ArrayList<>();
+		vs.add(scene.water);
+		vs.add(scene.tiles);
+		vs.add(scene.visualGrid);
+		vs.add(scene.occlusion);
+		vs.add(scene.terrainFeatures);
+		vs.add(scene.raisedTerrain);
+		vs.add(scene.walls);
+		final int mapCount = vs.size();
+		final ArrayList<Heap> hs = new ArrayList<>();
+		for (Heap h : Dungeon.level.heaps.valueList()){
+			if (h.sprite != null && h.sprite.exists) {
+				vs.add(h.sprite);
+				hs.add(h);
+			}
+		}
+		final float[] base = new float[vs.size()];
+		for (int i = 0; i < vs.size(); i++){
+			base[i] = vs.get(i).x;
+			vs.get(i).x = base[i] + dx;
+		}
+		final Runnable finish = new Runnable() {
+			@Override
+			public void run() {
+				//지형 레이어는 원래 자리로, 아이템은 현재 칸에 맞춰 놓는다
+				for (int i = 0; i < mapCount; i++){
+					vs.get(i).x = base[i];
+				}
+				for (Heap h : hs){
+					if (h.sprite != null && h.sprite.exists && Dungeon.level.heaps.get(h.pos) == h) h.sprite.place(h.pos);
+				}
+			}
+		};
+		Tweener t = new Tweener(scene, duration) {
+			@Override
+			public void update() {
+				//영웅이 이동하는 중이면 이동이 끝날 때까지 기다렸다가 미끄러진다
+				if (Dungeon.hero != null && Dungeon.hero.sprite != null && Dungeon.hero.sprite.isMoving) return;
+				super.update();
+			}
+			@Override
+			protected void updateValues(float progress) {
+				for (int i = 0; i < vs.size(); i++){
+					vs.get(i).x = base[i] + dx * (1 - progress);
+				}
+			}
+			@Override
+			protected void onComplete() {
+				finish.run();
+				if (terrainSlide == this){
+					terrainSlide = null;
+					terrainSlideFinish = null;
+				}
+				super.onComplete();
+			}
+		};
+		terrainSlide = t;
+		terrainSlideFinish = finish;
+		scene.add(t);
 	}
 
 	//updates the whole map

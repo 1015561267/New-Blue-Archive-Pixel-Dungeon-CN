@@ -13,6 +13,7 @@ android {
     //                      'it', 'tr', 'vi', 'uk', 'id', 'cs', 'nl', 'sv', 'hu', 'fi', 'el', 'be', 'eo' ]
     //}
 
+    buildFeatures.buildConfig = true
     defaultConfig {
         manifestPlaceholders = [appName:appName]
         applicationId appPackageName

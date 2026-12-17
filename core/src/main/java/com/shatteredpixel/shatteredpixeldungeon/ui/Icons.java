@@ -149,12 +149,24 @@ public enum Icons {
 	ACTION_MIYU,
 	ACTION_MOE;
 
+	/***********************
+	 * Any icons added after this point use Assets.Custom.CUSTOM_ICONS, instead of Assets.Interface.ICONS
+	 * This makes it easier for other devs to add new icons to Shattered without having to mess with
+	 * the base icons file, and manage changes to it from upstream
+	 ***********************/
+
 	public Image get() {
 		return get( this );
 	}
 	
 	public static Image get( Icons type ) {
-		Image icon = new Image( Assets.Interfaces.ICONS );
+		Image icon;
+		if (type.ordinal() <= ALASTAIR.ordinal()){
+			icon = new Image(Assets.Interfaces.ICONS);
+		} else {
+			icon = new Image(Assets.Custom.ICONS_CUSTOM);
+		}
+
 		switch (type) {
 
 			case ENTER:
@@ -456,23 +468,23 @@ public enum Icons {
 
 			//new icons
 			case DISCORD:
-				icon.frame( icon.texture.uvRectBySize( 0, 128, 16, 16 ) );
+				icon.frame( icon.texture.uvRectBySize( 0, 0, 16, 16 ) );
 				break;
 			case GITHUB:
-				icon.frame( icon.texture.uvRectBySize( 16, 128, 16, 16 ) );
+				icon.frame( icon.texture.uvRectBySize( 16, 0, 16, 16 ) );
 				break;
 			case HIKARI:
-				icon.frame( icon.texture.uvRectBySize( 0, 144, 15, 19 ) );
+				icon.frame( icon.texture.uvRectBySize( 0, 16, 15, 19 ) );
 				icon.scale.set(PixelScene.align(0.85f));
 				break;
 			case ACTION_SAKI:
-				icon.frame( icon.texture.uvRectBySize( 16, 144, 9, 9 ) );
+				icon.frame( icon.texture.uvRectBySize( 16, 16, 9, 9 ) );
 				break;
 			case ACTION_MIYU:
-				icon.frame( icon.texture.uvRectBySize( 25, 144, 9, 9 ) );
+				icon.frame( icon.texture.uvRectBySize( 25, 16, 9, 9 ) );
 				break;
 			case ACTION_MOE:
-				icon.frame( icon.texture.uvRectBySize( 34, 144, 9, 9 ) );
+				icon.frame( icon.texture.uvRectBySize( 34, 16, 9, 9 ) );
 				break;
 		}
 		return icon;
@@ -490,7 +502,8 @@ public enum Icons {
 			return 0;
 		}
 	}
-	
+
+	//not actually icons, uses item sprites
 	public static Image get( HeroClass cl ) {
 		switch (cl) {
 			case ARIS:

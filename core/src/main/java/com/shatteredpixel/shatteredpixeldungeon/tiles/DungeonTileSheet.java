@@ -339,12 +339,17 @@ public class DungeonTileSheet {
 	private static final int WALL_INTERNAL_DECO         = WALLS_INTERNAL+16;
 	private static final int WALL_INTERNAL_WOODEN       = WALLS_INTERNAL+32;
 
+	//광산 층과 온천 보스전(맨 오른쪽 암벽이 세로로 이어져 있어 장식 벽이 안쪽 벽으로 그려진다)에서는 안쪽 벽에도 장식을 그린다
+	private static boolean internalDeco(){
+		return Dungeon.branch == 1 || Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.HotSpringBossLevel;
+	}
+
 	public static int stitchInternalWallTile(int tile, int right, int rightBelow, int below, int leftBelow, int left){
 		int result;
 
 		if (tile == Terrain.BOOKSHELF || below == Terrain.BOOKSHELF)        result = WALL_INTERNAL_WOODEN;
 		//TODO currently this line on triggers on mining floors, do we want to make it universal?
-		else if (Dungeon.branch == 1 && tile == Terrain.WALL_DECO)          result = WALL_INTERNAL_DECO;
+		else if (internalDeco() && tile == Terrain.WALL_DECO)              result = WALL_INTERNAL_DECO;
 		else                                                                result = WALL_INTERNAL;
 
 		if (!wallStitcheable(right))        result += 1;
@@ -373,7 +378,7 @@ public class DungeonTileSheet {
 		else if (tile == Terrain.HERO_LKD_DR)                       visual = DOOR_SIDEWAYS_OVERHANG_LOCKED;
 		else if (tile == Terrain.CRYSTAL_DOOR)                      visual = DOOR_SIDEWAYS_OVERHANG_CRYSTAL;
 		//TODO currently this line on triggers on mining floors, do we want to make it universal?
-		else if (Dungeon.branch == 1 && below == Terrain.WALL_DECO) visual = WALL_OVERHANG_DECO;
+		else if (internalDeco() && below == Terrain.WALL_DECO)     visual = WALL_OVERHANG_DECO;
 		else if (below == Terrain.BOOKSHELF)                        visual = WALL_OVERHANG_WOODEN;
 		else                                                        visual = WALL_OVERHANG;
 
@@ -552,6 +557,11 @@ public class DungeonTileSheet {
 			if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.TrainBossLevel){
 				int fixed = ((com.shatteredpixel.shatteredpixeldungeon.levels.TrainBossLevel) Dungeon.level).fixedTileVariance(pos);
 				if (fixed >= 0) variance = fixed;
+			}
+			//온천 보스전은 지형이 밀리므로, 레벨이 지형과 함께 밀어 둔 값을 쓴다
+			if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.HotSpringBossLevel){
+				int v = ((com.shatteredpixel.shatteredpixeldungeon.levels.HotSpringBossLevel) Dungeon.level).tileVariance(pos);
+				if (v >= 0) variance = v;
 			}
 			for (int i = 0; i < alts.chances.length; i++){
 				if (variance < alts.chances[i]){

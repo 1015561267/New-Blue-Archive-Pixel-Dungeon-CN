@@ -20,15 +20,18 @@ buildscript {
 allprojects {
 
     ext {
+        appName = 'Shattered Pixel Dungeon'
+        appPackageName = 'com.shatteredpixel.shatteredpixeldungeon'
+        appDevEmail = ''
         appName = 'Re Blue Archive Pixel Dungeon'
         appPackageName = 'com.shatteredpixel.rebluearchivepixeldungeoncn'
 
         //Full releases gets +2 on version code, needed for an F-Droid quirk
-        appVersionCode = 932
-        appVersionName = '4.0.3'
+        appVersionCode = 937
+        appVersionName = '4.0.4'
 
-        appVersionCode += 149
-        appVersionName += '_based_2.11.0_cn'
+        appVersionCode += 150
+        appVersionName += '_based_2.12.0_cn'
 
         appJavaCompatibility = JavaVersion.VERSION_1_8
 

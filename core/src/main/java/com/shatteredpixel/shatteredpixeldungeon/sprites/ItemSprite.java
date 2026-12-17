@@ -311,11 +311,16 @@ public class ItemSprite extends MovieClip {
 	}
 	
 	public ItemSprite view( int image, Glowing glowing ) {
-		texture(Assets.Sprites.ITEMS);//this is not necessary,however with remains below,without this will cause sprite issues
+        texture(Assets.Sprites.ITEMS);//this is not necessary,however with remains below,without this will cause sprite issues
+        if (this.emitter != null) this.emitter.killAndErase();
+		emitter = null;
+        //no need to call the texture method, we set the frame right after
+        //texture = TextureCache.get( ItemSpriteSheet.getTex(image) );
+
+        frame( image );
+		glow( glowing );
 		if (this.emitter != null) this.emitter.killAndErase();
 		emitter = null;
-		frame( image );
-		glow( glowing );
 		return this;
 	}
 
@@ -485,7 +490,10 @@ public class ItemSprite extends MovieClip {
 	}
 
 	public static int pick( int index, int x, int y ) {
-		SmartTexture tx = TextureCache.get( Assets.Sprites.ITEMS );
+		SmartTexture tx = TextureCache.get(ItemSpriteSheet.getTex(index));
+		if (index >= ItemSpriteSheet.CUSTOM_THRESHOLD){
+			index -= ItemSpriteSheet.CUSTOM_THRESHOLD;
+		}
 		int rows = tx.width / SIZE;
 		int row = index / rows;
 		int col = index % rows;

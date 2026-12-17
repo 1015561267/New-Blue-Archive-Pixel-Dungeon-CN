@@ -81,6 +81,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Recharging;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Regeneration;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Snipe;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SnipersMark;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TargetActTriggerBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SupportDrone;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TimeStasis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
@@ -204,6 +205,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWea
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Document;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
+import com.shatteredpixel.shatteredpixeldungeon.levels.HotSpringBossLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.MiningLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
@@ -1099,8 +1101,8 @@ public class Hero extends Char {
 		//calls to dungeon.observe will also update hero's local FOV.
 		fieldOfView = Dungeon.level.heroFOV;
 
-		if (buff(Endure.EndureTracker.class) != null){
-			buff(Endure.EndureTracker.class).endEnduring();
+		for (TargetActTriggerBuff b : buffs(TargetActTriggerBuff.class)){
+			b.onTargetAct();
 		}
 		
 		if (!ready) {
@@ -1641,6 +1643,10 @@ public class Hero extends Char {
 							Splash.at(action.dst, 0x555555, 5);
 							Sample.INSTANCE.play( Assets.Sounds.MINE, 0.6f );
 							Level.set( action.dst, Terrain.EMPTY_DECO );
+							//15층 보스전: 바위를 캐면 간헐천이 터진다
+							if (Dungeon.level instanceof HotSpringBossLevel){
+								((HotSpringBossLevel) Dungeon.level).heroMined(action.dst);
+							}
 						}
 
 						for (int i : PathFinder.NEIGHBOURS9) {
@@ -1994,7 +2000,8 @@ public class Hero extends Char {
 				damage *= 0.67f;
 			}
 			//and to monk meditate damage reduction
-			if (buff(MonkEnergy.MonkAbility.Meditate.MeditateResistance.class) != null){
+			if (buff(MonkEnergy.MonkAbility.Meditate.MeditateTracker.class) != null
+				&& buff(MonkEnergy.MonkAbility.Meditate.MeditateTracker.class).resisting){
 				damage *= 0.2f;
 			}
 			//mari pray damage reduction
@@ -2358,12 +2365,14 @@ public class Hero extends Char {
 			}
 
 		//TODO perhaps only trigger this if hero is already adjacent? reducing mistaps
-		} else if (Dungeon.level instanceof MiningLevel &&
-					belongings.getItem(Pickaxe.class) != null &&
+		} else if (belongings.getItem(Pickaxe.class) != null &&
+				((Dungeon.level instanceof MiningLevel &&
 				(Dungeon.level.map[cell] == Terrain.WALL
 						|| Dungeon.level.map[cell] == Terrain.WALL_DECO
 						|| Dungeon.level.map[cell] == Terrain.MINE_CRYSTAL
-						|| Dungeon.level.map[cell] == Terrain.MINE_BOULDER)){
+						|| Dungeon.level.map[cell] == Terrain.MINE_BOULDER))
+				//15층 보스전: 바위 지형만 캘 수 있다 (벽은 캘 수 없다)
+				|| (Dungeon.level instanceof HotSpringBossLevel && Dungeon.level.map[cell] == Terrain.MINE_BOULDER))){
 
 			curAction = new HeroAction.Mine( cell );
 
