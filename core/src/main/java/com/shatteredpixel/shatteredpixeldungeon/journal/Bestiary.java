@@ -232,8 +232,10 @@ public enum Bestiary {
 				RipperDemon.class, DemonSpawner.class, Succubus.class, Eye.class, Scorpio.class);
 
 		BOSSES.addEntities(Goo.class,
-				Tengu.class, TrainTurret.class,
-				Pylon.class, DM300.class, Megu.class, Kasumi.class,
+				//Tengu.class,
+				TrainTurret.class,
+				//Pylon.class, DM300.class,
+				Megu.class, Kasumi.class,
 				DwarfKing.class,
 				YogDzewa.Larva.class, YogFist.BurningFist.class, YogFist.SoiledFist.class, YogFist.RottingFist.class, YogFist.RustedFist.class,YogFist.BrightFist.class, YogFist.DarkFist.class, YogDzewa.class);
 
