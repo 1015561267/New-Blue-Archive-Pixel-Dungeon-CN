@@ -1855,7 +1855,7 @@ public class Hero extends Char {
 			}
 			break;
 		case DOUBLE_BARREL:
-			if (((wep instanceof Gun.Bullet && !((Gun.Bullet) wep).isSpecialShot()) || (hasTalent(Talent.NOA_EX1_3) && !(wep instanceof Gun.Bullet))) && enemy != this && this.buff(DoubleBarrelMark.class) == null) {
+			if (((wep instanceof Gun.Bullet && !((Gun.Bullet) wep).isSpecialShot()) || (hasTalent(Talent.NOA_EX1_3) && !(wep instanceof Gun.Bullet))) && enemy != this) {
 				Actor.add(new Actor() {
 
 					{
@@ -1865,7 +1865,7 @@ public class Hero extends Char {
 					@Override
 					protected boolean act() {
 						if (enemy.isAlive()) {
-							Buff.prolong(Hero.this, DoubleBarrelMark.class, DoubleBarrelMark.DURATION).set(enemy.id(), 0);
+							Buff.prolong(Hero.this, DoubleBarrelMark.class, DoubleBarrelMark.DURATION).set(enemy.id());
 						}
 						Actor.remove(this);
 						return true;

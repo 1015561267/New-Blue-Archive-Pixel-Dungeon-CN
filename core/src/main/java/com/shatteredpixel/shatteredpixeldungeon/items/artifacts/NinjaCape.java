@@ -112,11 +112,11 @@ public class NinjaCape extends Artifact {
 		if (action.equals( AC_STEALTH )) {
 			usesTargeting = false;
 			if (activeBuff == null){
-				usesTargeting = true;
 				if (!isEquipped(hero) && !hero.hasTalent(Talent.IZUNA_T3_2)) GLog.i( Messages.get(Artifact.class, "need_to_equip") );
 				else if (cursed)       GLog.i( Messages.get(this, "cursed") );
 				else if (charge <= 0)  GLog.i( Messages.get(this, "no_charge") );
 				else {
+					usesTargeting = true;
 					GameScene.selectCell(selector);
 				}
 			} else {
@@ -203,11 +203,8 @@ public class NinjaCape extends Artifact {
 				activeBuff = activeBuff();
 				activeBuff.attachTo(hero);
 				Talent.onArtifactUsed(Dungeon.hero);
+				applyInstantThrow(hero);
 				hero.next();
-			}
-
-			if (hero.hasTalent(Talent.IZUNA_EX2_1) && hero.buff(Talent.InstantThrowCooldown.class) == null) {
-				Buff.affect(hero, Talent.InstantThrowTracker.class, 1f);
 			}
 		}
 
@@ -217,6 +214,12 @@ public class NinjaCape extends Artifact {
 		}
 	};
 
+	//auto-target the hero's own position, so the default choice is stealthing in place
+	@Override
+	public Char autoTarget( Char lastTarget ) {
+		return Dungeon.hero;
+	}
+
 	public void cloakOwnPos(Hero hero) {
 		hero.spend( 1f );
 		hero.busy();
@@ -224,7 +227,14 @@ public class NinjaCape extends Artifact {
 		activeBuff = activeBuff();
 		activeBuff.attachTo(hero);
 		Talent.onArtifactUsed(Dungeon.hero);
+		applyInstantThrow(hero);
 		hero.sprite.operate(hero.pos);
+	}
+
+	private void applyInstantThrow(Hero hero) {
+		if (hero.hasTalent(Talent.IZUNA_EX2_1) && hero.buff(Talent.InstantThrowCooldown.class) == null) {
+			Buff.affect(hero, Talent.InstantThrowTracker.class, 1f);
+		}
 	}
 
 	@Override

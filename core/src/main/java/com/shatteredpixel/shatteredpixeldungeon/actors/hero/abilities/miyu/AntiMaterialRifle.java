@@ -130,6 +130,7 @@ public class AntiMaterialRifle extends ArmorAbility {
                 && sr.defaultAction() != null){
             Dungeon.quickslot.setSlot(slot, sr);
         }
+        Catalog.setSeen(SR_SP.class);
         hero.yellI("switching_new");
         Item.updateQuickslot();
 

@@ -89,14 +89,15 @@ public class QuickSlotButton extends Button {
 				if (!Dungeon.hero.isAlive() || !Dungeon.hero.ready){
 					return;
 				}
-				if (targetingSlot == slotNum && lastTarget != null) {
-					int cell = autoAim(lastTarget, select(slotNum));
+				Char target = select(slotNum) != null ? select(slotNum).autoTarget(lastTarget) : lastTarget;
+				if (targetingSlot == slotNum && target != null) {
+					int cell = autoAim(target, select(slotNum));
 
 					if (cell != -1){
 						GameScene.handleCell(cell);
 					} else {
 						//couldn't auto-aim, just target the position and hope for the best.
-						GameScene.handleCell( lastTarget.pos );
+						GameScene.handleCell( target.pos );
 					}
 				} else {
 					Item item = select(slotNum);
@@ -180,8 +181,9 @@ public class QuickSlotButton extends Button {
 	@Override
 	public void update() {
 		super.update();
-		if (targetingSlot != -1 && lastTarget != null && lastTarget.sprite != null){
-			crossM.point(lastTarget.sprite.center(crossM));
+		Char target = targetingSlot != -1 && select(targetingSlot) != null ? select(targetingSlot).autoTarget(lastTarget) : lastTarget;
+		if (targetingSlot != -1 && target != null && target.sprite != null){
+			crossM.point(target.sprite.center(crossM));
 		}
 	}
 
@@ -321,14 +323,15 @@ public class QuickSlotButton extends Button {
 
 	private void useTargeting() {
 
-		if (lastTarget != null &&
-				Actor.chars().contains( lastTarget ) &&
-				lastTarget.isAlive() &&
-				lastTarget.alignment != Char.Alignment.ALLY &&
-				Dungeon.level.heroFOV[lastTarget.pos]) {
+		Char target = select(slotNum).autoTarget(lastTarget);
+		if (target != null &&
+				Actor.chars().contains( target ) &&
+				target.isAlive() &&
+				(target == Dungeon.hero || target.alignment != Char.Alignment.ALLY) &&
+				Dungeon.level.heroFOV[target.pos]) {
 
 			targetingSlot = slotNum;
-			CharSprite sprite = lastTarget.sprite;
+			CharSprite sprite = target.sprite;
 
 			if (sprite.parent != null) {
 				sprite.parent.addToFront(crossM);
@@ -356,6 +359,11 @@ public class QuickSlotButton extends Button {
 	public static int autoAim(Char target, Item item){
 		if (Dungeon.hero == null || target == null){
 			return -1;
+		}
+
+		//targeting the hero means selecting their own cell
+		if (target == Dungeon.hero) {
+			return target.pos;
 		}
 
 		//first try to directly target
