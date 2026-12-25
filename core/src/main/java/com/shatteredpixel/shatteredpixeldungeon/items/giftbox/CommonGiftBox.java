@@ -60,7 +60,12 @@ public class CommonGiftBox extends GiftBox {
 
         prize.cursedKnown = true;
         prize.cursed = false;
-        prize.doPickUp(hero);
+
+        if (!prize.doPickUp(hero)) {
+            Dungeon.level.drop(prize, hero.pos).sprite.drop();
+        }
+
+        //prize.doPickUp(hero);
         GLog.i( Messages.capitalize(Messages.get(Hero.class, "you_now_have", prize.name())) );
 
         detach(hero.belongings.backpack);

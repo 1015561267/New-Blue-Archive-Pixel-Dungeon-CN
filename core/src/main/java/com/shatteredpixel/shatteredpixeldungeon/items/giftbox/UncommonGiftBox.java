@@ -64,7 +64,10 @@ public class UncommonGiftBox extends GiftBox {
 
         prize.cursedKnown = true;
         prize.cursed = false;
-        prize.doPickUp(hero);
+        //prize.doPickUp(hero);
+        if (!prize.doPickUp(hero)) {
+            Dungeon.level.drop(prize, hero.pos).sprite.drop();
+        }
         GLog.i( Messages.capitalize(Messages.get(Hero.class, "you_now_have", prize.name())) );
 
         detach(hero.belongings.backpack);

@@ -287,7 +287,7 @@ public enum Catalog {
 
 		TRINKETS.addItems(Generator.Category.TRINKET.classes);
 
-		MISC_EQUIPMENT.addItems(BrokenSeal.class, Claymore.class, HandGrenade.class, FlashBang.class,IronHorus.class, Bicycle.class, ConversionKit.class, TrashBin.class, Laptop.class, AssassinsKunai.class,
+		MISC_EQUIPMENT.addItems(BrokenSeal.class, Claymore.class, HandGrenade.class, FlashBang.class, IronHorus.class, Bicycle.class, ConversionKit.class, TrashBin.class, Laptop.class, AssassinsKunai.class,
 				Waterskin.class, VelvetPouch.class, PotionBandolier.class, ScrollHolder.class, MagicalHolster.class, Amulet.class);
 
 		POTIONS.addItems(Generator.Category.POTION.classes);
@@ -298,36 +298,38 @@ public enum Catalog {
 
 		STONES.addItems(Generator.Category.STONE.classes);
 
-		FOOD.addItems( Food.class, Pasty.class, MysteryMeat.class, ChargrilledMeat.class,
+		FOOD.addItems(Food.class, Pasty.class, MysteryMeat.class, ChargrilledMeat.class,
 				StewedMeat.class, FrozenCarpaccio.class, SmallRation.class, //Berry.class,SupplyRation.class,
-				Blandfruit.class, PhantomMeat.class, MeatPie.class, HardTack.class, RollCake.class );
+				Blandfruit.class, PhantomMeat.class, MeatPie.class, HardTack.class, RollCake.class);
 
 		EXOTIC_POTIONS.addItems(ExoticPotion.exoToReg.keySet().toArray(new Class[0]));
 
 		EXOTIC_SCROLLS.addItems(ExoticScroll.exoToReg.keySet().toArray(new Class[0]));
 
-		BOMBS.addItems( Bomb.class, FrostBomb.class, Firebomb.class, SmokeBomb.class, RegrowthBomb.class,
+		BOMBS.addItems(Bomb.class, FrostBomb.class, Firebomb.class, SmokeBomb.class, RegrowthBomb.class,
 				WoollyBomb.class, Noisemaker.class, FlashBangBomb.class, HolyBomb.class, ArcaneBomb.class, ShrapnelBomb.class);
 
 		TIPPED_DARTS.addItems(TippedDart.types.values().toArray(new Class[0]));
 
-		BREWS_ELIXIRS.addItems( UnstableBrew.class, InfernalBrew.class, BlizzardBrew.class,
+		BREWS_ELIXIRS.addItems(UnstableBrew.class, InfernalBrew.class, BlizzardBrew.class,
 				ShockingBrew.class, CausticBrew.class, AquaBrew.class, ElixirOfHoneyedHealing.class,
 				ElixirOfAquaticRejuvenation.class, ElixirOfArcaneArmor.class, ElixirOfDragonsBlood.class,
 				ElixirOfIcyTouch.class, ElixirOfToxicEssence.class, ElixirOfMight.class, ElixirOfFeatherFall.class);
 
-		SPELLS.addItems( UnstableSpell.class, WildEnergy.class, TelekineticGrab.class, PhaseShift.class,
+		SPELLS.addItems(UnstableSpell.class, WildEnergy.class, TelekineticGrab.class, PhaseShift.class,
 				Alchemize.class, CurseInfusion.class, MagicalInfusion.class, Recycle.class,
 				ReclaimTrap.class, SummonElemental.class, BeaconOfReturning.class);
 
-		MISC_CONSUMABLES.addItems( Gold.class, EnergyCrystal.class, Dewdrop.class,
+		MISC_CONSUMABLES.addItems(Gold.class, EnergyCrystal.class, Dewdrop.class,
 				IronKey.class, GoldenKey.class, CrystalKey.class, WornKey.class,
 				TrinketCatalyst.class, Stylus.class, Torch.class, Honeypot.class, Ankh.class,
 				CorpseDust.class, Embers.class, CeremonialCandle.class, DarkGold.class, GoldOre.class, EscapeCrystal.class, VaultBeacon.class, DwarfToken.class, ImpStatue.class,
 				GooBlob.class, TengusMask.class, MetalShard.class, KingsCrown.class,
 				LiquidMetal.class, ArcaneResin.class, GunSmithingTool.class,
-				//ArisSticker.class, BucketList.class, WornNametag.class, Pillow.class, Drone.class, Notepad.class, Bottle.class, FadedCD.class, Handkerchief.class, Feather.class, Corsage.class, DisposableFlashBang.class);
-                UncommonGiftBox.class, CommonGiftBox.class, RareGiftBox.class, UniqueGiftBox.class);
+				ArisRemain.class, NonomiRemain.class, MiyakoRemain.class, HoshinoRemain.class, ShirokoRemain.class, NoaRemain.class, MiyuRemain.class, YuzuRemain.class, IzunaRemain.class, MikaRemain.class,MariRemain.class,
+		//ArisSticker.class, BucketList.class, WornNametag.class, Pillow.class, Drone.class, Notepad.class, Bottle.class, FadedCD.class, Handkerchief.class, Feather.class, Corsage.class, DisposableFlashBang.class);
+				CommonGiftBox.class, UncommonGiftBox.class, RareGiftBox.class, UniqueGiftBox.class);
+	}
 	//old badges for pre-2.5
 	public static LinkedHashMap<Catalog, Badges.Badge> catalogBadges = new LinkedHashMap<>();
 	static {

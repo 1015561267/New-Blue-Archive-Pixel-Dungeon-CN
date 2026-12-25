@@ -1495,6 +1495,11 @@ public class Badges {
 			seen += gallery.totalSeen();
 		}
 
+		int total = 0;
+		for (Gallery gallery : Gallery.values()) {
+			total += gallery.totalArmors();
+		}
+
 		Badge badge = null;
 		if (seen >= 20) {
 			badge = Badge.DRESSING_EXPERT_1;
@@ -1508,7 +1513,7 @@ public class Badges {
 		if (seen >= 80) {
 			badge = Badge.DRESSING_EXPERT_4;
 		}
-		if (seen >= 126) {
+		if (seen >= total) {
 			badge = Badge.DRESSING_EXPERT_5;
 		}
 
