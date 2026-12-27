@@ -53,7 +53,7 @@ import java.util.ArrayList;
 public class IzunaRemain extends NbaRemainsItem {
 
 	{
-		image = ItemSpriteSheet.NBARemains.IZUNA_REMAIN;
+		image = ItemSpriteSheet.IZUNA_REMAIN;
 		defaultAction = AC_SLASH;
 	}
 

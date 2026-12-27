@@ -33,7 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class EmptyScroll extends InventoryScroll {
 
     {
-        image = ItemSpriteSheet.SCROLL_EMPTY;
+        image = ItemSpriteSheet.CN_CUSTOM_SCROLL_EMPTY;
         preferredBag = ScrollHolder.class;
         handler.know(this);
         anonymous = false;

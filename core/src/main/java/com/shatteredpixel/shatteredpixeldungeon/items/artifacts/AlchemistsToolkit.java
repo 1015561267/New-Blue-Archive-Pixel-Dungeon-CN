@@ -47,7 +47,7 @@ import java.util.ArrayList;
 public class AlchemistsToolkit extends Artifact {
 
 	{
-		image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_TOOLKIT;
+		image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_TOOLKIT;
 		defaultAction = AC_BREW;
 
 		levelCap = 10;

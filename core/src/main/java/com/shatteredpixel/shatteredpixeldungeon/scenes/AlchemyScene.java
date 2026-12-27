@@ -427,10 +427,10 @@ public class AlchemyScene extends PixelScene {
 		energyLeft.hardlight(0x44CCFF);
 		add(energyLeft);
 
-		energyIcon = new ItemSprite( toolkit != null ? ItemSpriteSheet.ARTIFACT_TOOLKIT : ItemSpriteSheet.ENERGY);
-		if(toolkit!=null){
-			energyIcon = new ItemSprite(ItemSpriteSheet.NBAArtifacts.ARTIFACT_TOOLKIT,null,toolkit);
-		}else energyIcon = new ItemSprite( ItemSpriteSheet.ENERGY);
+		energyIcon = new ItemSprite( toolkit != null ? ItemSpriteSheet.CN_CUSTOM_ARTIFACT_TOOLKIT : ItemSpriteSheet.ENERGY);
+		//if(toolkit!=null){
+		//	energyIcon = new ItemSprite(ItemSpriteSheet.CN_CUSTOM_ARTIFACT_TOOLKIT,null,toolkit);
+		//}else energyIcon = new ItemSprite( ItemSpriteSheet.ENERGY);
 
 		energyIcon.x = energyLeft.left() - energyIcon.width();
 		energyIcon.y = energyLeft.top() - (energyIcon.height() - energyLeft.height())/2;

@@ -65,7 +65,7 @@ public class LloydsBeacon extends Artifact {
 	public int returnPos;
 	
 	{
-		image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_BEACON;
+		image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_BEACON;
 
 		levelCap = 3;
 

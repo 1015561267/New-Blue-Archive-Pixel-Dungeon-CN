@@ -207,6 +207,7 @@ public class Dungeon {
 	public static int gold;
 	public static int energy;
 	public static boolean presentedSora;
+	public static boolean presentedAkira;
 	
 	public static HashSet<Integer> chapters;
 
@@ -277,6 +278,7 @@ public class Dungeon {
 		gold = 0;
 		energy = 0;
 		presentedSora = false;
+		presentedAkira = false;
 
 		droppedItems = new SparseArray<>();
 
@@ -626,6 +628,7 @@ public class Dungeon {
 	private static final String GOLD		= "gold";
 	private static final String ENERGY		= "energy";
 	private static final String PRESENTED_SORA		= "presented_sora";
+	private static final String PRESENTED_AKIRA		= "presented_akira";
 	private static final String DROPPED     = "dropped%d";
 	private static final String PORTED      = "ported%d";
 	private static final String LEVEL		= "level";
@@ -652,6 +655,7 @@ public class Dungeon {
 			bundle.put( DEPTH, depth );
 			bundle.put( BRANCH, branch );
 			bundle.put( PRESENTED_SORA, presentedSora );
+			bundle.put( PRESENTED_AKIRA, presentedAkira);
 			bundle.put( GOLD, gold );
 			bundle.put( ENERGY, energy );
 
@@ -834,6 +838,7 @@ public class Dungeon {
 		gold = bundle.getInt( GOLD );
 		energy = bundle.getInt( ENERGY );
 		presentedSora = bundle.getBoolean( PRESENTED_SORA );
+		presentedAkira = bundle.getBoolean( PRESENTED_AKIRA );
 
 		Statistics.restoreFromBundle( bundle );
 		Generator.restoreFromBundle( bundle );

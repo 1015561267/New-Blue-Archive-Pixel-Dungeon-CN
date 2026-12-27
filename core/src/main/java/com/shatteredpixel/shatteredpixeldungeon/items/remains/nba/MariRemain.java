@@ -16,7 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class MariRemain extends NbaRemainsItem{
 
     {
-        image = ItemSpriteSheet.NBARemains.MARI_REMAIN;
+        image = ItemSpriteSheet.MARI_REMAIN;
     }
 
     @Override

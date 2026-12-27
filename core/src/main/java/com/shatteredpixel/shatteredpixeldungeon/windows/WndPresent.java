@@ -91,7 +91,10 @@ public class WndPresent extends Window {
 
                 Item item = btnItem.item();
                 item.detach(Dungeon.hero.belongings.backpack);
-                Dungeon.presentedSora = true;
+
+                if(shopkeeper instanceof ImpShopkeeper){
+                    Dungeon.presentedAkira = true;
+                }else Dungeon.presentedSora = true;
 
                 if (item instanceof Armor) {
                     GameScene.show(new WndTitledMessage(shopkeeper.sprite(), Messages.get(keeperName.equals("sora") ? Shopkeeper.class : ImpShopkeeper.class, "name"), Messages.get(WndPresent.class, "present_"+((Armor)item).armorType.name()+"_"+keeperName)) {

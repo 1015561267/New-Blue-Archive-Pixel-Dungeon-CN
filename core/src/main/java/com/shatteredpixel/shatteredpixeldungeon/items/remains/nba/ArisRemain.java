@@ -34,7 +34,7 @@ import com.watabou.noosa.audio.Sample;
 public class ArisRemain extends NbaRemainsItem {
 
 	{
-		image = ItemSpriteSheet.NBARemains.ARIS_REMAIN;
+		image = ItemSpriteSheet.ARIS_REMAIN;
 	}
 
 	@Override

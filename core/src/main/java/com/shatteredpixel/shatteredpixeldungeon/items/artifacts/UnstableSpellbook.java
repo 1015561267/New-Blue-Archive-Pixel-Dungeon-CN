@@ -68,7 +68,7 @@ import java.util.ArrayList;
 public class UnstableSpellbook extends Artifact {
 
 	{
-		image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_SPELLBOOK;
+		image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_SPELLBOOK;
 
 		levelCap = 10;
 

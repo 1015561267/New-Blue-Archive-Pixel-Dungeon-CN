@@ -37,7 +37,7 @@ import com.watabou.utils.Random;
 public class CapeOfThorns extends Artifact {
 
 	{
-		image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_CAPE;
+		image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_CAPE;
 
 		levelCap = 10;
 

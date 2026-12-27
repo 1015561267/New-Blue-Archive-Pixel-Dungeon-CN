@@ -822,27 +822,7 @@ public class WndJournal extends WndTabbed {
 					}
 				}
 
-				if(item instanceof NbaRemainsItem){
-					sprite = new ItemSprite(item.image,seen ? item.glowing() : null, (NbaRemainsItem) item);
-				}else if(item instanceof DriedRose.Petal ||
-						(item instanceof AlchemistsToolkit) ||
-						(item instanceof CapeOfThorns) ||
-						(item instanceof ChaliceOfBlood) ||
-						(item instanceof DriedRose) ||
-						(item instanceof EtherealChains) ||
-						(item instanceof HornOfPlenty) ||
-						(item instanceof LloydsBeacon) ||
-						(item instanceof MasterThievesArmband) ||
-						(item instanceof SandalsOfNature) ||
-						(item instanceof SkeletonKey) ||
-						(item instanceof TalismanOfForesight) ||
-						(item instanceof TimekeepersHourglass) ||
-						(item instanceof UnstableSpellbook)) {
-					sprite = new ItemSprite(item.image,seen ? item.glowing() : null, (Artifact) item);
-				}
-				else {
-					sprite = new ItemSprite(item.image, seen ? item.glowing() : null);
-				}
+				sprite = new ItemSprite(item.image, seen ? item.glowing() : null);
 
 				if (!seen)  {
 					if (item instanceof ExoticPotion){

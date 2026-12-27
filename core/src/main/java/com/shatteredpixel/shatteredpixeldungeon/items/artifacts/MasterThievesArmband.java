@@ -59,7 +59,7 @@ import java.util.ArrayList;
 public class MasterThievesArmband extends Artifact {
 
 	{
-		image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_ARMBAND;
+		image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_ARMBAND;
 
 		levelCap = 10;
 

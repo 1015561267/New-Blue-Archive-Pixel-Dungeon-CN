@@ -36,7 +36,7 @@ import com.watabou.noosa.audio.Sample;
 public class NonomiRemain extends NbaRemainsItem {
 
 	{
-		image = ItemSpriteSheet.NBARemains.NONOMI_REMAIN;
+		image = ItemSpriteSheet.NONOMI_REMAIN;
 	}
 
 	@Override

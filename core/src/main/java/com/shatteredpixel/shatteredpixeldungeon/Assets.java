@@ -319,6 +319,11 @@ public class Assets {
 			int altNumber = 1+(int)Dungeon.seed % IMAGES_NUM; //같은 판에서는 똑같은 이미지를 띄움
 			return "splashes/characters/"+className.toLowerCase()+"/"+key+"_"+tier+"tier_"+altNumber+".png";
 		}
+
+		public static String image(String key, String className, int tier,boolean cursed) {
+			int altNumber = 1+(int)Dungeon.seed % IMAGES_NUM; //같은 판에서는 똑같은 이미지를 띄움
+			return "splashes/characters/"+className.toLowerCase()+"/"+key+"_"+tier+"tier_"+altNumber+(cursed?"_cursed":"")+".png";
+		}
 	}
 
 	public static class Sprites {
@@ -326,6 +331,8 @@ public class Assets {
 		public static final String ITEM_ICONS   = "sprites/item_icons.png";
 		public static final String NBA_REMAIINS   = "sprites/nba_remains.png";
 		public static final String NBA_ARTIFACTS   = "sprites/nba_artifacts.png";
+
+		public static final String CN_CUSTOM_ITEMS  = "sprites/cn_custom_items.png";
 
 		public static final String WARRIOR  = "sprites/warrior.png";
 		public static final String MAGE     = "sprites/mage.png";
@@ -343,6 +350,7 @@ public class Assets {
 		public static final String YUZU	 	= "sprites/yuzu.png";
 		public static final String IZUNA	= "sprites/izuna.png";
 		public static final String MIKA		= "sprites/mika.png";
+		public static final String MIKA_ALTER		= "sprites/mika_alter.png";
 		public static final String MARI		= "sprites/mari.png";
 		public static final String AVATARS  = "sprites/avatars.png";
 		public static final String PET      = "sprites/pet.png";

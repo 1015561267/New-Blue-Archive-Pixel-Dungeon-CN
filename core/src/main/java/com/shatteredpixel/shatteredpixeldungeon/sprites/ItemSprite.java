@@ -138,19 +138,6 @@ public class ItemSprite extends MovieClip {
 		view(image, glowing);
 	}
 
-	public ItemSprite(int image, Glowing glowing, NbaRemainsItem b) {
-		//this is a rough trick to handle journal button,don't copy this
-		super( Assets.Sprites.NBA_REMAIINS );
-		viewNbaRemainsItem(image, glowing);
-	}
-
-	public ItemSprite(int image, Glowing glowing, Artifact b) {
-		//this is a rough trick to handle journal button,don't copy this
-		super( Assets.Sprites.NBA_ARTIFACTS );
-		viewNbaArtifactsItem(image, glowing);
-	}
-
-
 	public void link() {
 		link(heap);
 	}
@@ -251,26 +238,7 @@ public class ItemSprite extends MovieClip {
 	}
 
 	public ItemSprite view( Item item ){
-		if(item instanceof NbaRemainsItem){
-			viewNbaRemainsItem(item.image(), item.glowing());
-		}else if(item instanceof DriedRose.Petal ||
-				(item instanceof AlchemistsToolkit) ||
-				(item instanceof CapeOfThorns) ||
-				(item instanceof ChaliceOfBlood) ||
-				(item instanceof DriedRose) ||
-				(item instanceof EtherealChains) ||
-				(item instanceof HornOfPlenty) ||
-				(item instanceof LloydsBeacon) ||
-				(item instanceof MasterThievesArmband) ||
-				(item instanceof SandalsOfNature) ||
-				(item instanceof SkeletonKey) ||
-				(item instanceof TalismanOfForesight) ||
-				(item instanceof TimekeepersHourglass) ||
-				(item instanceof UnstableSpellbook))
-		{
-			viewNbaArtifactsItem(item.image(), item.glowing());
-		}
-		else {view(item.image(), item.glowing());}
+		view(item.image(), item.glowing());
 
 		Emitter emitter = item.emitter();
 		if (emitter != null && parent != null) {
@@ -320,34 +288,6 @@ public class ItemSprite extends MovieClip {
 		glow( glowing );
 		if (this.emitter != null) this.emitter.killAndErase();
 		emitter = null;
-		return this;
-	}
-
-	public ItemSprite viewNbaRemainsItem( int image, Glowing glowing ) {
-		texture( Assets.Sprites.NBA_REMAIINS );
-		if (this.emitter != null) this.emitter.killAndErase();
-		emitter = null;
-		frame( ItemSpriteSheet.NBARemains.film.get( image ));
-		float height = ItemSpriteSheet.NBARemains.film.height( image );
-		//adds extra raise to very short items, so they are visible
-		if (height < 8f){
-			perspectiveRaise =  (5 + 8 - height) / 16f;
-		}
-		glow( glowing );
-		return this;
-	}
-
-	public ItemSprite viewNbaArtifactsItem( int image, Glowing glowing ) {
-		texture( Assets.Sprites.NBA_ARTIFACTS );
-		if (this.emitter != null) this.emitter.killAndErase();
-		emitter = null;
-		frame( ItemSpriteSheet.NBAArtifacts.film.get( image ));
-		float height = ItemSpriteSheet.NBAArtifacts.film.height( image );
-		//adds extra raise to very short items, so they are visible
-		//if (height < 8f){
-		//	perspectiveRaise =  (5 + 8 - height) / 16f;
-		//}
-		glow( glowing );
 		return this;
 	}
 
@@ -490,9 +430,15 @@ public class ItemSprite extends MovieClip {
 
 	public static int pick( int index, int x, int y ) {
 		SmartTexture tx = TextureCache.get(ItemSpriteSheet.getTex(index));
-		if (index >= ItemSpriteSheet.CUSTOM_THRESHOLD){
+
+		if(index >= ItemSpriteSheet.CN_CUSTOM_THRESHOLD){
+			index -= ItemSpriteSheet.CN_CUSTOM_THRESHOLD;
+		}
+
+		else if (index >= ItemSpriteSheet.CUSTOM_THRESHOLD){
 			index -= ItemSpriteSheet.CUSTOM_THRESHOLD;
 		}
+
 		int rows = tx.width / SIZE;
 		int row = index / rows;
 		int col = index % rows;

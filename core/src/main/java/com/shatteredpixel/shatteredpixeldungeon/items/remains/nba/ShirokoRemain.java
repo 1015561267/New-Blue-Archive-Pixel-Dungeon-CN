@@ -38,7 +38,7 @@ import com.watabou.noosa.audio.Sample;
 public class ShirokoRemain extends NbaRemainsItem {
 
 	{
-		image = ItemSpriteSheet.NBARemains.SHIROKO_REMAIN;
+		image = ItemSpriteSheet.SHIROKO_REMAIN;
 	}
 
 	@Override

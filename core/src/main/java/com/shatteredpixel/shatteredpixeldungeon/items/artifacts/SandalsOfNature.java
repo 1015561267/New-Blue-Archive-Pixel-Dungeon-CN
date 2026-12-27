@@ -72,7 +72,7 @@ import java.util.HashMap;
 public class SandalsOfNature extends Artifact {
 
 	{
-		image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_SANDALS;
+		image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_SANDALS;
 
 		levelCap = 3;
 
@@ -225,10 +225,10 @@ public class SandalsOfNature extends Artifact {
 
 	@Override
 	public Item upgrade() {
-		if (level() < 0)        image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_SANDALS;
-		else if (level() == 0)  image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_SHOES;
-		else if (level() == 1)  image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_BOOTS;
-		else if (level() >= 2)  image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_GREAVES;
+		if (level() < 0)        image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_SANDALS;
+		else if (level() == 0)  image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_SHOES;
+		else if (level() == 1)  image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_BOOTS;
+		else if (level() >= 2)  image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_GREAVES;
 		return super.upgrade();
 	}
 
@@ -265,9 +265,9 @@ public class SandalsOfNature extends Artifact {
 		}
 		curSeedEffect = bundle.getClass(CUR_SEED_EFFECT);
 
-		if (level() == 1)  image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_SHOES;
-		else if (level() == 2)  image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_BOOTS;
-		else if (level() >= 3)  image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_GREAVES;
+		if (level() == 1)  image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_SHOES;
+		else if (level() == 2)  image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_BOOTS;
+		else if (level() >= 3)  image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_GREAVES;
 	}
 
 	public class Naturalism extends ArtifactBuff{

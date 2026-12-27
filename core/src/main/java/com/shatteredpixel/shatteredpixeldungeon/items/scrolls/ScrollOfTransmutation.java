@@ -48,6 +48,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ExoticScroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.Runestone;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.Trinket;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.UnderageProhibition;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
@@ -319,9 +320,11 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		Generator.Category c;
 		c = Generator.armorTiers[a.tier - 1];
 
+		int time = UnderageProhibition.retryTime() + 1;//we still need it to do when only one time,however this should reduce effect of trinket
 		do {
 			n = (Armor) Generator.randomUsingDefaults(c);
-		} while (Challenges.isItemBlocked(n) || n.getClass() == a.getClass());
+			time--;
+		} while (n.getClass() == a.getClass() || (n.armorType == Armor.ArmorType.NORMAL && time>0 ));
 
 		n.level(0);
 		int level = a.trueLevel();

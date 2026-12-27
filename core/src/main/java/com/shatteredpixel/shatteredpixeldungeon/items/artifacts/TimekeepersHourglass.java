@@ -61,7 +61,7 @@ import java.util.ArrayList;
 public class TimekeepersHourglass extends Artifact {
 
 	{
-		image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HOURGLASS;
+		image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HOURGLASS;
 
 		levelCap = 5;
 

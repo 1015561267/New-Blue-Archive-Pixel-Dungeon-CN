@@ -77,18 +77,18 @@ public abstract class Scroll extends Item {
 
 	private static final LinkedHashMap<String, Integer> runes = new LinkedHashMap<String, Integer>() {
 		{
-			put("KAUNAN",ItemSpriteSheet.SCROLL_KAUNAN);
-			put("SOWILO",ItemSpriteSheet.SCROLL_SOWILO);
-			put("LAGUZ",ItemSpriteSheet.SCROLL_LAGUZ);
-			put("YNGVI",ItemSpriteSheet.SCROLL_YNGVI);
-			put("GYFU",ItemSpriteSheet.SCROLL_GYFU);
-			put("RAIDO",ItemSpriteSheet.SCROLL_RAIDO);
-			put("ISAZ",ItemSpriteSheet.SCROLL_ISAZ);
-			put("MANNAZ",ItemSpriteSheet.SCROLL_MANNAZ);
-			put("NAUDIZ",ItemSpriteSheet.SCROLL_NAUDIZ);
-			put("BERKANAN",ItemSpriteSheet.SCROLL_BERKANAN);
-			put("ODAL",ItemSpriteSheet.SCROLL_ODAL);
-			put("TIWAZ",ItemSpriteSheet.SCROLL_TIWAZ);
+			put("KAUNAN",ItemSpriteSheet.CN_CUSTOM_SCROLL_KAUNAN);
+			put("SOWILO",ItemSpriteSheet.CN_CUSTOM_SCROLL_SOWILO);
+			put("LAGUZ",ItemSpriteSheet.CN_CUSTOM_SCROLL_LAGUZ);
+			put("YNGVI",ItemSpriteSheet.CN_CUSTOM_SCROLL_YNGVI);
+			put("GYFU",ItemSpriteSheet.CN_CUSTOM_SCROLL_GYFU);
+			put("RAIDO",ItemSpriteSheet.CN_CUSTOM_SCROLL_RAIDO);
+			put("ISAZ",ItemSpriteSheet.CN_CUSTOM_SCROLL_ISAZ);
+			put("MANNAZ",ItemSpriteSheet.CN_CUSTOM_SCROLL_MANNAZ);
+			put("NAUDIZ",ItemSpriteSheet.CN_CUSTOM_SCROLL_NAUDIZ);
+			put("BERKANAN",ItemSpriteSheet.CN_CUSTOM_SCROLL_BERKANAN);
+			put("ODAL",ItemSpriteSheet.CN_CUSTOM_SCROLL_ODAL);
+			put("TIWAZ",ItemSpriteSheet.CN_CUSTOM_SCROLL_TIWAZ);
 		}
 	};
 	

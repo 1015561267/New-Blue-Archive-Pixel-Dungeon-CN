@@ -31,7 +31,7 @@ import java.util.ArrayList;
 public class MikaRemain extends NbaRemainsItem{
 
     {
-        image = ItemSpriteSheet.NBARemains.MIKA_REMAIN;
+        image = ItemSpriteSheet.MIKA_REMAIN;
         defaultAction = AC_SMASH;
     }
 

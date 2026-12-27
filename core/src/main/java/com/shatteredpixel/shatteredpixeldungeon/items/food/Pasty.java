@@ -60,7 +60,7 @@ public class Pasty extends Food {
 		super.reset();
 		switch(Holiday.getCurrentHoliday()){
 			case NONE: default:
-				image = ItemSpriteSheet.PASTY;
+				image = ItemSpriteSheet.CN_CUSTOM_PASTY;
 				break;
 			case LUNAR_NEW_YEAR:
 				image = ItemSpriteSheet.STEAMED_FISH;

@@ -30,7 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class SmallRation extends Food {
 
 	{
-		image = ItemSpriteSheet.OVERPRICED;
+		image = ItemSpriteSheet.CN_CUSTOM_OVERPRICED;
 		energy = Hunger.HUNGRY/2f;
 	}
 	

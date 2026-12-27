@@ -55,7 +55,7 @@ public class Food extends Item {
 	
 	{
 		stackable = true;
-		image = ItemSpriteSheet.RATION;
+		image = ItemSpriteSheet.CN_CUSTOM_RATION;
 
 		defaultAction = AC_EAT;
 

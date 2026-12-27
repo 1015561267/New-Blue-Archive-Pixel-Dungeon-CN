@@ -703,7 +703,7 @@ public enum HeroClass {
 			case IZUNA:
 				return Assets.Sprites.IZUNA;
 			case MIKA:
-				return Assets.Sprites.MIKA;
+				return Assets.Sprites.MIKA_ALTER;
 			case MARI:
 				return Assets.Sprites.MARI;
 			case KURUMI:

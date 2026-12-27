@@ -42,11 +42,18 @@ public class ItemSpriteSheet {
 	//Item sprites beyond this threshold will use a separate spritesheet file that Shattered will never touch
 	// This makes it easier for games based on shattered to create their own sprites while also merging changes from upstream
 	public static int CUSTOM_THRESHOLD = 10_000;
+
+	public static int CN_CUSTOM_THRESHOLD = 10_000_000;
+
 	public static int CUST = CUSTOM_THRESHOLD; //shorthand
 
 	//We assume that the second spritesheet has the same width (16 items), but it can be taller or shorter
 	private static final int CUST_TX_HEIGHT = 512;
 	public static TextureFilm cust_film = new TextureFilm( TX_WIDTH, CUST_TX_HEIGHT, SIZE, SIZE );
+
+
+	private static final int CN_CUST_TX_HEIGHT = 512;
+	public static TextureFilm cn_cust_film = new TextureFilm( TX_WIDTH, CN_CUST_TX_HEIGHT, SIZE, SIZE );
 
 	private static int xy(int x, int y){
 		x -= 1; y -= 1;
@@ -58,7 +65,14 @@ public class ItemSpriteSheet {
 			int x = (item % WIDTH) * SIZE;
 			int y = (item / WIDTH) * SIZE;
 			film.add(item, x, y, x + width, y + height);
-		} else {
+		}
+		else if(item >= CN_CUSTOM_THRESHOLD){
+			item -= CN_CUSTOM_THRESHOLD;
+			int x = (item % WIDTH) * SIZE;
+			int y = (item / WIDTH) * SIZE;
+			cn_cust_film.add(item, x, y, x + width, y + height);
+		}
+		else {
 			item -= CUSTOM_THRESHOLD;
 			int x = (item % WIDTH) * SIZE;
 			int y = (item / WIDTH) * SIZE;
@@ -70,6 +84,9 @@ public class ItemSpriteSheet {
 		if (item < CUSTOM_THRESHOLD){
 			return Assets.Sprites.ITEMS;
 		} else {
+			if(item >= CN_CUSTOM_THRESHOLD){
+				return Assets.Sprites.CN_CUSTOM_ITEMS;
+			}
 			return Assets.Custom.ITEMS_CUSTOM;
 		}
 	}
@@ -77,7 +94,10 @@ public class ItemSpriteSheet {
 	public static TextureFilm getFilm(int item){
 		if (item < CUSTOM_THRESHOLD){
 			return film;
-		} else {
+		} else if(item >= CN_CUSTOM_THRESHOLD){
+			return cn_cust_film;
+		}
+		else{
 			return cust_film;
 		}
 	}
@@ -85,7 +105,10 @@ public class ItemSpriteSheet {
 	public static RectF getFrame(int item){
 		if (item < CUSTOM_THRESHOLD){
 			return film.get(item);
-		} else {
+		} else if(item >= CN_CUSTOM_THRESHOLD){
+			return cn_cust_film.get(item-CN_CUSTOM_THRESHOLD);
+		}
+		else{
 			return cust_film.get(item-CUSTOM_THRESHOLD);
 		}
 	}
@@ -1269,6 +1292,144 @@ public class ItemSpriteSheet {
 		assignItemRect(GIFT_BOX_COMMON, 14, 16);
 	}
 
+	public static final int CN_CUSTOM_SCROLLS  = CN_CUSTOM_THRESHOLD + xy(1, 1);
+	public static final int CN_CUSTOM_SCROLL_KAUNAN   = CN_CUSTOM_SCROLLS+0;
+	public static final int CN_CUSTOM_SCROLL_SOWILO   = CN_CUSTOM_SCROLLS+1;
+	public static final int CN_CUSTOM_SCROLL_LAGUZ    = CN_CUSTOM_SCROLLS+2;
+	public static final int CN_CUSTOM_SCROLL_YNGVI    = CN_CUSTOM_SCROLLS+3;
+	public static final int CN_CUSTOM_SCROLL_GYFU     = CN_CUSTOM_SCROLLS+4;
+	public static final int CN_CUSTOM_SCROLL_RAIDO    = CN_CUSTOM_SCROLLS+5;
+	public static final int CN_CUSTOM_SCROLL_ISAZ     = CN_CUSTOM_SCROLLS+6;
+	public static final int CN_CUSTOM_SCROLL_MANNAZ   = CN_CUSTOM_SCROLLS+7;
+	public static final int CN_CUSTOM_SCROLL_NAUDIZ   = CN_CUSTOM_SCROLLS+8;
+	public static final int CN_CUSTOM_SCROLL_BERKANAN = CN_CUSTOM_SCROLLS+9;
+	public static final int CN_CUSTOM_SCROLL_ODAL     = CN_CUSTOM_SCROLLS+10;
+	public static final int CN_CUSTOM_SCROLL_TIWAZ    = CN_CUSTOM_SCROLLS+11;
+	public static final int CN_CUSTOM_SCROLL_EMPTY    = CN_CUSTOM_SCROLLS+12;
+	static {
+		for (int i = CN_CUSTOM_SCROLLS; i < CN_CUSTOM_SCROLLS+12; i++)
+			assignItemRect(i, 16, 15);
+	}
+
+	public static final int CN_CUSTOM_FOODS  = CN_CUSTOM_THRESHOLD + xy(1, 3);
+
+	public static final int CN_CUSTOM_OVERPRICED = CN_CUSTOM_FOODS + 0;
+	public static final int CN_CUSTOM_RATION = CN_CUSTOM_FOODS + 1;
+	public static final int CN_CUSTOM_PASTY           = CN_CUSTOM_FOODS + 2;
+	public static final int CN_CUSTOM_MEAT_PIE        = CN_CUSTOM_FOODS + 3;
+
+	static {
+		assignItemRect(CN_CUSTOM_OVERPRICED, 12, 14);
+		assignItemRect(CN_CUSTOM_RATION, 14, 16);
+		assignItemRect(CN_CUSTOM_PASTY, 14, 16);
+		assignItemRect(CN_CUSTOM_MEAT_PIE, 16, 16);
+	}
+
+	private static final int CN_CUSTOM_TRINKETS=	CN_CUSTOM_THRESHOLD + xy(1, 6);
+	public static final int UNDERAGE_PROHIBITION    = CN_CUSTOM_TRINKETS+0;
+
+	private static final int CN_CUSTOM_NBAARTIFACTS1          = CN_CUSTOM_THRESHOLD + xy(1, 8);
+
+	public static final int CN_CUSTOM_ARTIFACT_TOOLKIT    = CN_CUSTOM_NBAARTIFACTS1+0;
+
+	public static final int CN_CUSTOM_ARTIFACT_CHALICE1   = CN_CUSTOM_NBAARTIFACTS1+1;
+	public static final int CN_CUSTOM_ARTIFACT_CHALICE2   = CN_CUSTOM_NBAARTIFACTS1+2;
+	public static final int CN_CUSTOM_ARTIFACT_CHALICE3   = CN_CUSTOM_NBAARTIFACTS1+3;
+	public static final int CN_CUSTOM_ARTIFACT_CHAINS     = CN_CUSTOM_NBAARTIFACTS1+4;
+
+	public static final int CN_CUSTOM_ARTIFACT_HORN1      = CN_CUSTOM_NBAARTIFACTS1+5;
+	public static final int CN_CUSTOM_ARTIFACT_HORN2      = CN_CUSTOM_NBAARTIFACTS1+6;
+	public static final int CN_CUSTOM_ARTIFACT_HORN3      = CN_CUSTOM_NBAARTIFACTS1+7;
+	public static final int CN_CUSTOM_ARTIFACT_HORN4      = CN_CUSTOM_NBAARTIFACTS1+8;
+
+	public static final int CN_CUSTOM_ARTIFACT_ARMBAND    = CN_CUSTOM_NBAARTIFACTS1+9;
+
+	public static final int CN_CUSTOM_ARTIFACT_SANDALS    = CN_CUSTOM_NBAARTIFACTS1+10;
+	public static final int CN_CUSTOM_ARTIFACT_SHOES      = CN_CUSTOM_NBAARTIFACTS1+11;
+	public static final int CN_CUSTOM_ARTIFACT_BOOTS      = CN_CUSTOM_NBAARTIFACTS1+12;
+	public static final int CN_CUSTOM_ARTIFACT_GREAVES    = CN_CUSTOM_NBAARTIFACTS1+13;
+
+	public static final int CN_CUSTOM_ARTIFACT_KEY        = CN_CUSTOM_NBAARTIFACTS1+14;
+
+	public static final int CN_CUSTOM_ARTIFACT_TALISMAN   = CN_CUSTOM_NBAARTIFACTS1+15;
+
+	private static final int CN_CUSTOM_NBAARTIFACTS2          = CN_CUSTOM_THRESHOLD + xy(1, 9);
+
+	public static final int CN_CUSTOM_ARTIFACT_HOURGLASS  = CN_CUSTOM_NBAARTIFACTS2+0;
+
+	public static final int CN_CUSTOM_ARTIFACT_SPELLBOOK  = CN_CUSTOM_NBAARTIFACTS2+1;
+
+	public static final int CN_CUSTOM_ARTIFACT_CAPE       = CN_CUSTOM_NBAARTIFACTS2+2;
+
+	public static final int CN_CUSTOM_ARTIFACT_BEACON     = CN_CUSTOM_NBAARTIFACTS2+3;
+
+	public static final int CN_CUSTOM_ARTIFACT_ROSE1     = CN_CUSTOM_NBAARTIFACTS2+4;
+	public static final int CN_CUSTOM_ARTIFACT_ROSE2     = CN_CUSTOM_NBAARTIFACTS2+5;
+	public static final int CN_CUSTOM_ARTIFACT_ROSE3     = CN_CUSTOM_NBAARTIFACTS2+6;
+	public static final int CN_CUSTOM_ARTIFACT_PETAL     = CN_CUSTOM_NBAARTIFACTS2+7;
+
+	static{
+		assignItemRect(CN_CUSTOM_ARTIFACT_TOOLKIT,      16,  12);
+
+		assignItemRect(CN_CUSTOM_ARTIFACT_CHALICE1,    16, 14);
+		assignItemRect(CN_CUSTOM_ARTIFACT_CHALICE2,       16, 15);
+		assignItemRect(CN_CUSTOM_ARTIFACT_CHALICE3,   16, 16);
+
+		assignItemRect(CN_CUSTOM_ARTIFACT_CHAINS,  10, 16);
+
+		assignItemRect(CN_CUSTOM_ARTIFACT_HORN1,    16, 15);
+		assignItemRect(CN_CUSTOM_ARTIFACT_HORN2,  16, 15);
+		assignItemRect(CN_CUSTOM_ARTIFACT_HORN3,     16, 15);
+		assignItemRect(CN_CUSTOM_ARTIFACT_HORN4,     16, 15);
+
+		assignItemRect(CN_CUSTOM_ARTIFACT_ARMBAND,   14, 16);
+
+		assignItemRect(CN_CUSTOM_ARTIFACT_SANDALS,   16, 16);
+		assignItemRect(CN_CUSTOM_ARTIFACT_SHOES,   16, 16);
+		assignItemRect(CN_CUSTOM_ARTIFACT_BOOTS,    16, 16 );
+		assignItemRect(CN_CUSTOM_ARTIFACT_GREAVES,      16, 16 );
+
+		assignItemRect(CN_CUSTOM_ARTIFACT_KEY,      10, 15 );
+		assignItemRect(CN_CUSTOM_ARTIFACT_TALISMAN,    16, 15);
+		assignItemRect(CN_CUSTOM_ARTIFACT_HOURGLASS,      13, 16);
+		assignItemRect(CN_CUSTOM_ARTIFACT_SPELLBOOK,      16, 16);
+		assignItemRect(CN_CUSTOM_ARTIFACT_CAPE,       16, 15);
+		assignItemRect(CN_CUSTOM_ARTIFACT_BEACON,        15,  15);
+
+		assignItemRect(CN_CUSTOM_ARTIFACT_ROSE1,      14, 16);
+		assignItemRect(CN_CUSTOM_ARTIFACT_ROSE2,      14, 16);
+		assignItemRect(CN_CUSTOM_ARTIFACT_ROSE3,      14, 16);
+		assignItemRect(CN_CUSTOM_ARTIFACT_PETAL,      15, 15);
+	}
+
+	private static final int CN_CUSTOM_REMAINS = CN_CUSTOM_THRESHOLD + xy(1, 10);
+
+	public static final int ARIS_REMAIN     = CN_CUSTOM_REMAINS +0;
+	public static final int NONOMI_REMAIN   = CN_CUSTOM_REMAINS +1;
+	public static final int MIYAKO_REMAIN   = CN_CUSTOM_REMAINS +2;
+	public static final int HOSHINO_REMAIN  = CN_CUSTOM_REMAINS +3;
+	public static final int SHIROKO_REMAIN  = CN_CUSTOM_REMAINS +4;
+	public static final int NOA_REMAIN      = CN_CUSTOM_REMAINS +5;
+	public static final int MIYU_REMAIN     = CN_CUSTOM_REMAINS +6;
+	public static final int YUZU_REMAIN     = CN_CUSTOM_REMAINS +7;
+	public static final int IZUNA_REMAIN    = CN_CUSTOM_REMAINS +8;
+	public static final int MIKA_REMAIN    = CN_CUSTOM_REMAINS +9;
+	public static final int MARI_REMAIN    = CN_CUSTOM_REMAINS +10;
+
+	static {
+		assignItemRect( ARIS_REMAIN,     15, 12 );
+		assignItemRect( NONOMI_REMAIN,   16, 16 );
+		assignItemRect( MIYAKO_REMAIN,   12, 11 );
+		assignItemRect( HOSHINO_REMAIN,   14, 14 );
+		assignItemRect( SHIROKO_REMAIN,   14, 13 );
+		assignItemRect( NOA_REMAIN,    13, 9 );
+		assignItemRect( MIYU_REMAIN,     11, 11 );
+		assignItemRect( YUZU_REMAIN,   15, 14 );
+		assignItemRect( IZUNA_REMAIN,   15, 15 );
+		assignItemRect( MIKA_REMAIN,   12, 13 );
+		assignItemRect( MARI_REMAIN,   14, 16 );
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 
@@ -1289,7 +1450,8 @@ public class ItemSpriteSheet {
 				int x = (item % WIDTH) * SIZE;
 				int y = (item / WIDTH) * SIZE;
 				film.add(item, x, y, x + width, y + height);
-			} else {
+			}
+			else {
 				item -= CUSTOM_THRESHOLD;
 				int x = (item % WIDTH) * SIZE;
 				int y = (item / WIDTH) * SIZE;
@@ -1455,154 +1617,7 @@ public class ItemSpriteSheet {
 			assignIconRect( POTION_EARTHARMR,   6, 6 );
 			assignIconRect( POTION_CLEANSE,     7, 7 );
 			assignIconRect( POTION_DIVINE,      7, 7 );
-		}
-		                                                                                //16 free slots
-	}
-
-	public static class NBARemains {
-		//to manage added hero remains separately
-		private static final int WIDTH = 16;
-		public static final int SIZE = 16;
-
-		public static TextureFilm film = new TextureFilm( Assets.Sprites.NBA_REMAIINS,  SIZE*16 ,SIZE , SIZE, SIZE );
-
-		private static int xy(int x, int y){
-			x -= 1; y -= 1;
-			return x + WIDTH*y;
-		}
-
-
-		private static void assignItemRect( int item, int width, int height ){
-			int x = (item % WIDTH) * SIZE;
-			int y = (item / WIDTH) * SIZE;
-			film.add( item, x, y, x+width, y+height);
-		}
-
-		private static final int NBA_REMAINS = xy(1, 1);
-
-		public static final int ARIS_REMAIN     = NBA_REMAINS +0;
-		public static final int NONOMI_REMAIN   = NBA_REMAINS +1;
-		public static final int MIYAKO_REMAIN   = NBA_REMAINS +2;
-		public static final int HOSHINO_REMAIN  = NBA_REMAINS +3;
-		public static final int SHIROKO_REMAIN  = NBA_REMAINS +4;
-		public static final int NOA_REMAIN      = NBA_REMAINS +5;
-		public static final int MIYU_REMAIN     = NBA_REMAINS +6;
-		public static final int YUZU_REMAIN     = NBA_REMAINS +7;
-		public static final int IZUNA_REMAIN    = NBA_REMAINS +8;
-		public static final int MIKA_REMAIN    = NBA_REMAINS +9;
-		public static final int MARI_REMAIN    = NBA_REMAINS +10;
-
-		static {
-			assignItemRect( ARIS_REMAIN,     15, 12 );
-			assignItemRect( NONOMI_REMAIN,   16, 16 );
-			assignItemRect( MIYAKO_REMAIN,   12, 11 );
-			assignItemRect( HOSHINO_REMAIN,   14, 14 );
-			assignItemRect( SHIROKO_REMAIN,   14, 13 );
-			assignItemRect( NOA_REMAIN,    13, 9 );
-			assignItemRect( MIYU_REMAIN,     11, 11 );
-			assignItemRect( YUZU_REMAIN,   15, 14 );
-			assignItemRect( IZUNA_REMAIN,   15, 15 );
-			assignItemRect( MIKA_REMAIN,   12, 13 );
-			assignItemRect( MARI_REMAIN,   14, 16 );
-		}
-	}
-
-	public static class NBAArtifacts {
-		//to manage changed artifact image separately
-		public static final int SIZE = 16;
-		private static final int TX_WIDTH = 256;
-		private static final int TX_HEIGHT = 32;
-
-		private static final int WIDTH = TX_WIDTH / SIZE;
-
-		public static TextureFilm film = new TextureFilm( TX_WIDTH, TX_HEIGHT, SIZE, SIZE );
-
-		//public static TextureFilm film = new TextureFilm( Assets.Sprites.NBA_ARTIFACTS,  SIZE*16 ,SIZE , SIZE, SIZE );
-
-		private static int xy(int x, int y){
-			x -= 1; y -= 1;
-			return x + WIDTH*y;
-		}
-
-		private static void assignItemRect( int item, int width, int height ){
-			int x = (item % WIDTH) * SIZE;
-			int y = (item / WIDTH) * SIZE;
-			film.add( item, x, y, x+width, y+height);
-		}
-
-		private static final int NBAARTIFACTS1          = xy(1, 1);
-
-		public static final int ARTIFACT_TOOLKIT    = NBAARTIFACTS1+0;
-
-		public static final int ARTIFACT_CHALICE1   = NBAARTIFACTS1+1;
-		public static final int ARTIFACT_CHALICE2   = NBAARTIFACTS1+2;
-		public static final int ARTIFACT_CHALICE3   = NBAARTIFACTS1+3;
-		public static final int ARTIFACT_CHAINS     = NBAARTIFACTS1+4;
-
-		public static final int ARTIFACT_HORN1      = NBAARTIFACTS1+5;
-		public static final int ARTIFACT_HORN2      = NBAARTIFACTS1+6;
-		public static final int ARTIFACT_HORN3      = NBAARTIFACTS1+7;
-		public static final int ARTIFACT_HORN4      = NBAARTIFACTS1+8;
-
-		public static final int ARTIFACT_ARMBAND    = NBAARTIFACTS1+9;
-
-		public static final int ARTIFACT_SANDALS    = NBAARTIFACTS1+10;
-		public static final int ARTIFACT_SHOES      = NBAARTIFACTS1+11;
-		public static final int ARTIFACT_BOOTS      = NBAARTIFACTS1+12;
-		public static final int ARTIFACT_GREAVES    = NBAARTIFACTS1+13;
-
-		public static final int ARTIFACT_KEY        = NBAARTIFACTS1+14;
-
-		public static final int ARTIFACT_TALISMAN   = NBAARTIFACTS1+15;
-
-		private static final int NBAARTIFACTS2          = xy(1, 2);
-
-		public static final int ARTIFACT_HOURGLASS  = NBAARTIFACTS2+0;
-
-		public static final int ARTIFACT_SPELLBOOK  = NBAARTIFACTS2+1;
-
-		public static final int ARTIFACT_CAPE       = NBAARTIFACTS2+2;
-
-		public static final int ARTIFACT_BEACON     = NBAARTIFACTS2+3;
-
-		public static final int ARTIFACT_ROSE1     = NBAARTIFACTS2+4;
-		public static final int ARTIFACT_ROSE2     = NBAARTIFACTS2+5;
-		public static final int ARTIFACT_ROSE3     = NBAARTIFACTS2+6;
-		public static final int ARTIFACT_PETAL     = NBAARTIFACTS2+7;
-
-		static{
-			assignItemRect(ARTIFACT_TOOLKIT,      16,  12);
-
-			assignItemRect(ARTIFACT_CHALICE1,    16, 14);
-			assignItemRect(ARTIFACT_CHALICE2,       16, 15);
-			assignItemRect(ARTIFACT_CHALICE3,   16, 16);
-
-			assignItemRect(ARTIFACT_CHAINS,  10, 16);
-
-			assignItemRect(ARTIFACT_HORN1,    16, 15);
-			assignItemRect(ARTIFACT_HORN2,  16, 15);
-			assignItemRect(ARTIFACT_HORN3,     16, 15);
-			assignItemRect(ARTIFACT_HORN4,     16, 15);
-
-			assignItemRect(ARTIFACT_ARMBAND,   14, 16);
-
-			assignItemRect(ARTIFACT_SANDALS,   16, 16);
-			assignItemRect(ARTIFACT_SHOES,   16, 16);
-			assignItemRect(ARTIFACT_BOOTS,    16, 16 );
-			assignItemRect(ARTIFACT_GREAVES,      16, 16 );
-
-			assignItemRect(ARTIFACT_KEY,      10, 15 );
-			assignItemRect(ARTIFACT_TALISMAN,    16, 15);
-			assignItemRect(ARTIFACT_HOURGLASS,      13, 16);
-			assignItemRect(ARTIFACT_SPELLBOOK,      16, 16);
-			assignItemRect(ARTIFACT_CAPE,       16, 15);
-			assignItemRect(ARTIFACT_BEACON,        15,  15);
-
-			assignItemRect(ARTIFACT_ROSE1,      14, 16);
-			assignItemRect(ARTIFACT_ROSE2,      14, 16);
-			assignItemRect(ARTIFACT_ROSE3,      14, 16);
-			assignItemRect(ARTIFACT_PETAL,      15, 15);
-		}
+		}//16 free slots
 	}
 
     /***********************

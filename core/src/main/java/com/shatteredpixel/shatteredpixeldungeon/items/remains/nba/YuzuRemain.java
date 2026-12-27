@@ -36,7 +36,7 @@ import com.watabou.noosa.audio.Sample;
 public class YuzuRemain extends NbaRemainsItem {
 
 	{
-		image = ItemSpriteSheet.NBARemains.YUZU_REMAIN;
+		image = ItemSpriteSheet.YUZU_REMAIN;
 	}
 
 	@Override

@@ -74,7 +74,11 @@ public class HeroSprite extends CharSprite {
 	
 	public void updateArmor() {
 
-		TextureFilm film = new TextureFilm( tiers(), Dungeon.hero.tier(), FRAME_WIDTH, FRAME_HEIGHT );
+		TextureFilm film = null;
+		if(Dungeon.hero.heroClass == HeroClass.MIKA){
+			film = new TextureFilm( tiers(), Dungeon.hero.tier(), 15, 15 );
+		}
+		else film = new TextureFilm( tiers(), Dungeon.hero.tier(), FRAME_WIDTH, FRAME_HEIGHT );
 
 		idle = new Animation( 1, true );
 		idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
@@ -231,7 +235,13 @@ public class HeroSprite extends CharSprite {
 		
 		RectF patch = tiers().get( armorTier );
 		Image avatar = new Image( cl.spritesheet() );
-		RectF frame = avatar.texture.uvRect( 0, 0, FRAME_WIDTH, FRAME_HEIGHT );
+
+		RectF frame = null;
+		if(cl == HeroClass.MIKA){
+			frame = avatar.texture.uvRect( 0, 0, 14, 15 );
+		}
+		else frame = avatar.texture.uvRect( 0, 0, FRAME_WIDTH, FRAME_HEIGHT );
+
 		frame.shift( patch.left, patch.top );
 		avatar.frame( frame );
 		

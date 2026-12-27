@@ -149,6 +149,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.ThirteenLeafClove
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.TrapMechanism;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.Trinket;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.TrinketCatalyst;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.UnderageProhibition;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.VialOfBlood;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.WondrousResin;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
@@ -814,9 +815,10 @@ public class Generator {
 					ShardOfOblivion.class,
 					ChaoticCenser.class,
 					FerretTuft.class,
-					CrackedSpyglass.class
+					CrackedSpyglass.class,
+					UnderageProhibition.class
 			};
-			TRINKET.defaultProbs = new float[]{ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
+			TRINKET.defaultProbs = new float[]{ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ,1};
 			TRINKET.probs = TRINKET.defaultProbs.clone();
 
 			for (Category cat : Category.values()){
@@ -1023,6 +1025,20 @@ public class Generator {
 		} else {
 			a = (Armor) random(armorTiers[Random.chances(floorSetTierProbs[floorSet])]);
 		}
+
+		if(a.armorType == Armor.ArmorType.NORMAL){
+			int time = UnderageProhibition.retryTime();
+			while(time>0 && a.armorType == Armor.ArmorType.NORMAL)
+			{
+				if (useDefaults) {
+					a = (Armor) randomUsingDefaults(armorTiers[a.tier()]);
+				} else {
+					a = (Armor) random(armorTiers[a.tier()]);
+				}
+					time--;
+			}
+		}
+
 		a.random();
 		return a;
 	}

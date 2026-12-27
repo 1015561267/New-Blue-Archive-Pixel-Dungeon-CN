@@ -89,6 +89,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndImageDisplay;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+import com.watabou.noosa.Image;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.utils.Bundlable;
@@ -1085,14 +1086,19 @@ public class Armor extends EquipableItem {
 
 	public void showArmorImage(Hero hero) {
 		if (SPDSettings.imageDisplay() && Dungeon.customSeedText.isEmpty()) {
-			try {
-				WndImageDisplay.getImage(Assets.Arts.image(armorType.name().toLowerCase(), hero.heroClass.name(), tier));
-			} catch (Exception e) {
+			Image temp = null;
+
+			try{
+				try {
+					temp = WndImageDisplay.getImage(Assets.Arts.image(armorType.name().toLowerCase(), hero.heroClass.name(), tier , cursed));
+				} catch (Exception e) {
+					temp = WndImageDisplay.getImage(Assets.Arts.image(armorType.name().toLowerCase(), hero.heroClass.name(), tier));
+				}
+			}catch (Exception e){
 				return;
 			}
 			Gallery.setSeen(this.getClass(), hero.heroClass.name());
-			GameScene.show(new WndImageDisplay(Assets.Arts.image(armorType.name().toLowerCase(), hero.heroClass.name(), tier), name()));
-
+			GameScene.show(new WndImageDisplay(temp , name()));
 		}
 	}
 }

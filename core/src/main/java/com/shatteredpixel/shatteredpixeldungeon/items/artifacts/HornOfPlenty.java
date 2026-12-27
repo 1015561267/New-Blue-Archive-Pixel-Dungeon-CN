@@ -58,7 +58,7 @@ public class HornOfPlenty extends Artifact {
 
 
 	{
-		image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN1;
+		image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN1;
 
 		levelCap = 10;
 
@@ -153,10 +153,10 @@ public class HornOfPlenty extends Artifact {
 
 		Badges.validateFoodEaten();
 
-		if (charge >= 8)        image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN4;
-		else if (charge >= 5)   image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN3;
-		else if (charge >= 2)   image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN2;
-		else                    image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN1;
+		if (charge >= 8)        image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN4;
+		else if (charge >= 5)   image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN3;
+		else if (charge >= 2)   image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN2;
+		else                    image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN1;
 
 		updateQuickslot();
 	}
@@ -179,10 +179,10 @@ public class HornOfPlenty extends Artifact {
 					partialCharge = 0;
 				}
 
-				if (charge >= 8)        image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN4;
-				else if (charge >= 5)   image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN3;
-				else if (charge >= 2)   image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN2;
-				else                    image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN1;
+				if (charge >= 8)        image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN4;
+				else if (charge >= 5)   image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN3;
+				else if (charge >= 2)   image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN2;
+				else                    image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN1;
 
 				updateQuickslot();
 			}
@@ -260,9 +260,9 @@ public class HornOfPlenty extends Artifact {
 
 		storedFoodEnergy = bundle.getInt(STORED);
 		
-		if (charge >= 8)       image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN4;
-		else if (charge >= 5)  image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN3;
-		else if (charge >= 2)   image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN2;
+		if (charge >= 8)       image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN4;
+		else if (charge >= 5)  image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN3;
+		else if (charge >= 2)   image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN2;
 	}
 
 	public class hornRecharge extends ArtifactBuff{
@@ -287,10 +287,10 @@ public class HornOfPlenty extends Artifact {
 					charge++;
 					partialCharge -= 1;
 
-					if (charge >= 8)        image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN4;
-					else if (charge >= 5)   image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN3;
-					else if (charge >= 2)   image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN2;
-					else                    image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_HORN1;
+					if (charge >= 8)        image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN4;
+					else if (charge >= 5)   image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN3;
+					else if (charge >= 2)   image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN2;
+					else                    image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_HORN1;
 
 					updateQuickslot();
 

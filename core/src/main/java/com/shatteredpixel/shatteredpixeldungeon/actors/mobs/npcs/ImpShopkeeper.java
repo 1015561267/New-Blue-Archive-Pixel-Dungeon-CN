@@ -51,4 +51,5 @@ public class ImpShopkeeper extends Shopkeeper {
 
 		return super.act();
 	}
+
 }

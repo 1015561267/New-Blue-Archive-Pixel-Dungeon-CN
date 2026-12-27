@@ -216,7 +216,8 @@ public class Badges {
 		DEATH_FROM_GRIM_TRAP(81), //also disintegration traps
 		VICTORY(82),
 		BOSS_CHALLENGE_1(83),
-		BOSS_CHALLENGE_2(84),
+		//BOSS_CHALLENGE_2(84),
+
 		RESEARCHER_3(85, BadgeType.JOURNAL),
 		GAMES_PLAYED_3(86, BadgeType.GLOBAL),
 		HIGH_SCORE_3(87),
@@ -226,6 +227,8 @@ public class Badges {
 		CLEANED_OUT(90),
 		SWARM_TACTICS(91),
 		DRESSING_EXPERT_3(92),
+
+		BOSS_CHALLENGE_2(93),
 
 		//platinum
 		MANY_BUFFS(96),

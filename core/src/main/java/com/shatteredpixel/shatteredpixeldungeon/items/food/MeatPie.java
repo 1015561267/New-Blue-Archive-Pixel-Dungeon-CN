@@ -36,7 +36,7 @@ import java.util.ArrayList;
 public class MeatPie extends Food {
 	
 	{
-		image = ItemSpriteSheet.MEAT_PIE;
+		image = ItemSpriteSheet.CN_CUSTOM_MEAT_PIE;
 		energy = Hunger.STARVING*2f;
 	}
 	

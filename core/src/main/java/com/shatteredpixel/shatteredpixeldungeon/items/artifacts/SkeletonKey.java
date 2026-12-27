@@ -66,7 +66,7 @@ import java.util.Arrays;
 public class SkeletonKey extends Artifact {
 
 	{
-		image = ItemSpriteSheet.NBAArtifacts.ARTIFACT_KEY;
+		image = ItemSpriteSheet.CN_CUSTOM_ARTIFACT_KEY;
 
 		levelCap = 10;
 

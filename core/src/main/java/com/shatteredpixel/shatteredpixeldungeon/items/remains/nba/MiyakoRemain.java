@@ -59,7 +59,7 @@ import java.util.ArrayList;
 public class MiyakoRemain extends NbaRemainsItem{
 
 	{
-		image = ItemSpriteSheet.NBARemains.MIYAKO_REMAIN;
+		image = ItemSpriteSheet.MIYAKO_REMAIN;
 		defaultAction = AC_THROW;
 	}
 
