@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ImpShopkeeper;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.dress.WeddingDress;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.magical.MagicalGirlClothes;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.pajamas.AnimalPajamas;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.pajamas.PinkPajamas;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.racing.JacketRacingSuit;
@@ -124,7 +125,8 @@ public enum Gallery {
                     JacketRacingSuit.class, LatexRacingSuit.class,
                     PinkPajamas.class, AnimalPajamas.class,
                     WeddingDress.class,
-                    SantaGirl.class);
+                    SantaGirl.class,
+                    MagicalGirlClothes.class);
         }
     }
 

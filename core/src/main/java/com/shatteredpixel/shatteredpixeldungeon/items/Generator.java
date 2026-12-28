@@ -45,6 +45,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.armor.ScaleArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ShirokoArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.YuzuArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.dress.WeddingDress;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.magical.MagicalGirlClothes;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.pajamas.AnimalPajamas;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.pajamas.PinkPajamas;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.racing.JacketRacingSuit;
@@ -677,9 +678,10 @@ public class Generator {
 			ARMOR_T4.classes = new Class<?>[]{
 					ScaleArmor.class,
 					FrilledSwimSuit.class,
-					AnimalPajamas.class
+					AnimalPajamas.class,
+					MagicalGirlClothes.class
 			};
-			ARMOR_T4.defaultProbs = new float[]{ 6, 1, 1 };
+			ARMOR_T4.defaultProbs = new float[]{ 9, 1, 1, 1 };
 			ARMOR_T4.probs = ARMOR_T4.defaultProbs.clone();
 
 			ARMOR_T5.classes = new Class<?>[]{
@@ -689,7 +691,7 @@ public class Generator {
 					SantaGirl.class,
 					WeddingDress.class
 			};
-			ARMOR_T5.defaultProbs = new float[]{ 15, 2, 2, 2, 1 };
+			ARMOR_T5.defaultProbs = new float[]{ 21, 2, 2, 2, 1 };
 			ARMOR_T5.probs = ARMOR_T5.defaultProbs.clone();
 
 			ARMOR_CL.classes = new Class<?>[]{
