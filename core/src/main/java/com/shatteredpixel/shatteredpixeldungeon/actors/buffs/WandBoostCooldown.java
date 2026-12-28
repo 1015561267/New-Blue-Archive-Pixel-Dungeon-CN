@@ -24,6 +24,12 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
+import static com.shatteredpixel.shatteredpixeldungeon.items.Item.updateQuickslot;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.QuickSlot;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.noosa.Image;
 
@@ -36,5 +42,12 @@ public class WandBoostCooldown extends FlavourBuff {
     public void tintIcon(Image icon) { icon.hardlight(0, 0.5f, 1f); }
 
     public float iconFadePercent() { return Math.max(0, visualcooldown() / DURATION); }
+
+    @Override
+    public void detach() {
+        //have to update ui to display wand boost correctly!dumb ass cocoa!
+        super.detach();
+        updateQuickslot();
+    }
 
 }

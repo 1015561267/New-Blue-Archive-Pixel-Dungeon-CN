@@ -1346,6 +1346,9 @@ public class ItemSpriteSheet {
 	private static final int CN_CUSTOM_TRINKETS=	CN_CUSTOM_THRESHOLD + xy(1, 6);
 	public static final int UNDERAGE_PROHIBITION    = CN_CUSTOM_TRINKETS+0;
 
+	private static final int CN_CUSTOM_WEAPONS=	CN_CUSTOM_THRESHOLD + xy(1, 7);
+	public static final int LADYSGRACE    = CN_CUSTOM_WEAPONS+0;
+
 	private static final int CN_CUSTOM_NBAARTIFACTS1          = CN_CUSTOM_THRESHOLD + xy(1, 8);
 
 	public static final int CN_CUSTOM_ARTIFACT_TOOLKIT    = CN_CUSTOM_NBAARTIFACTS1+0;
