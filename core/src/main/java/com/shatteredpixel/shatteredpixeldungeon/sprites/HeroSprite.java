@@ -76,7 +76,7 @@ public class HeroSprite extends CharSprite {
 
 		TextureFilm film = null;
 		if(Dungeon.hero.heroClass == HeroClass.MIKA){
-			film = new TextureFilm( tiers(), Dungeon.hero.tier(), 15, 15 );
+			film = new TextureFilm( mikatiers(), Dungeon.hero.tier(), 10, 15 );
 		}
 		else film = new TextureFilm( tiers(), Dungeon.hero.tier(), FRAME_WIDTH, FRAME_HEIGHT );
 
@@ -223,6 +223,15 @@ public class HeroSprite extends CharSprite {
 		return tiers;
 	}
 
+	public static TextureFilm mikatiers() {
+		if (tiers == null) {
+			SmartTexture texture = TextureCache.get( Assets.Sprites.MIKA_ALTER );
+			tiers = new TextureFilm( texture, texture.width, 15 );
+		}
+
+		return tiers;
+	}
+
 	public static Image avatar( Hero hero ){
 		if (hero.buff(HeroDisguise.class) != null){
 			return avatar(hero.buff(HeroDisguise.class).getDisguise(), hero.tier());
@@ -237,8 +246,9 @@ public class HeroSprite extends CharSprite {
 		Image avatar = new Image( cl.spritesheet() );
 
 		RectF frame = null;
+
 		if(cl == HeroClass.MIKA){
-			frame = avatar.texture.uvRect( 0, 0, 14, 15 );
+			frame = avatar.texture.uvRect( 0, 0, 15, 15 );
 		}
 		else frame = avatar.texture.uvRect( 0, 0, FRAME_WIDTH, FRAME_HEIGHT );
 

@@ -1347,7 +1347,15 @@ public class ItemSpriteSheet {
 	public static final int UNDERAGE_PROHIBITION    = CN_CUSTOM_TRINKETS+0;
 
 	private static final int CN_CUSTOM_WEAPONS=	CN_CUSTOM_THRESHOLD + xy(1, 7);
-	public static final int LADYSGRACE    = CN_CUSTOM_WEAPONS+0;
+	public static final int LADYSGRACE_0    = CN_CUSTOM_WEAPONS+0;
+
+	public static final int LADYSGRACE_1    = CN_CUSTOM_WEAPONS+1;
+	public static final int LADYSGRACE_2    = CN_CUSTOM_WEAPONS+2;
+	public static final int LADYSGRACE_3    = CN_CUSTOM_WEAPONS+3;
+	public static final int LADYSGRACE_4    = CN_CUSTOM_WEAPONS+4;
+	public static final int LADYSGRACE_5    = CN_CUSTOM_WEAPONS+5;
+
+	public static final int STAMP    = CN_CUSTOM_FOODS+4;
 
 	private static final int CN_CUSTOM_NBAARTIFACTS1          = CN_CUSTOM_THRESHOLD + xy(1, 8);
 

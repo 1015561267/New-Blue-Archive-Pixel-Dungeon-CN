@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.console.YuzuConsoleC
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.miracles.MariMiracle;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.shops.YuzuShopContent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.ClericSpell;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.gun.AR.LadysGrace;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.TextureFilm;
 
@@ -323,4 +324,7 @@ public class HeroIcon extends Image {
 		this(content.icon());
 	}
 
+	public HeroIcon(LadysGrace.StampIndicator.Action action){
+		this(action.actionIcon());
+	}
 }
